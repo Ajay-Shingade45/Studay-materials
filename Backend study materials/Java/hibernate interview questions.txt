@@ -1,0 +1,559 @@
+Q1. What is Hibernate?
+    Ans: Hibernate is an ORM (Object-Relational Mapping) framework for Java. 
+         It helps us interact with relational databases using Java objects instead of writing JDBC code for every database operation.
+
+Q2. What are the advantages of Hibernate?
+    Ans: 1. Reduces repetitive JDBC code.
+         2. Supports object-oriented database operations.
+         3. Supports caching.
+         4. Supports transaction management and integration with transaction frameworks.
+         5. Supports relationships between entities.
+         6. Supports lazy loading.
+         7. Provides database portability.
+         8. Supports HQL and Criteria queries.
+         9. Supports automatic dirty checking.
+        10. Integrates with Spring Boot and Spring Data JPA.
+
+Q4. What are the disadvantages of Hibernate?
+    Ans:- It can be difficult to understand initially.
+        - Poorly designed queries can cause performance problems.
+        - Lazy loading can cause LazyInitializationException.
+        - ORM-generated SQL may not be optimal for every use case.
+        - Complex database-specific queries may still require native SQL.
+        - N+1 query problems can affect performance.
+
+Q5. What is the difference between Hibernate and JDBC?
+    Ans:
+           JDBC	                                     Hibernate
+      - Low-level database API	                - ORM framework
+      - Developers commonly write SQL manually	- Generates SQL for many operations
+      - Manual row-to-object mapping is common	- Maps result rows to entity objects
+      - No built-in ORM entity cache	        - Supports first-level and second-level caches
+      - More boilerplate code	                - Less repetitive code
+      - Database-specific SQL may be needed	- Offers database portability, subject to dialect and query differences
+
+Interview answer: JDBC directly connects Java code to database operations, while Hibernate maps Java objects to relational tables and simplifies persistence operations.
+ 
+Q6. What is the difference between Hibernate and Spring ORM?
+    Ans: Hibernate is an ORM framework. Spring ORM is part of the Spring ecosystem that integrates ORM technologies, 
+         including Hibernate, with Spring's transaction management and application infrastructure.
+
+Q7. What is Session factory?
+    Ans: SessionFactory is a thread-safe, heavyweight object used to create Hibernate sessions.
+               Session session = sessionFactory.openSession();
+         Important points:
+              - Usually one per database or persistence configuration.
+              - Expensive to create.
+              - Intended to be shared across application threads.
+              - Holds metadata and supports second-level caching when configured.
+
+Q8. What is Session?
+    Ans: A Session represents a unit of interaction between the Java application and Hibernate's persistence context.
+          It is used to:
+              - Save entities.
+              - Retrieve entities.
+              - Update persistent entities.
+              - Delete entities.
+              - Execute queries.
+              - Manage entity state.
+         Session session = sessionFactory.openSession();
+         Student student = session.get(Student.class, 1);
+         session.close();
+     
+Q9.What is the difference between SessionFactory and Session?
+       SessionFactory	       Session
+       - Heavyweight	   - Lightweight by comparison
+       - Thread-safe	   - Not thread-safe
+       - Creates sessions  - Performs persistence operations
+       - Usually shared	   - Usually limited to one unit of work
+       - Long-lived	   - Short-lived
+
+Q10. What is EntityManager?
+     Ans: EntityManager is the standard Jakarta Persistence API interface for managing entity objects.
+              Student student = entityManager.find(Student.class, 1);
+          It supports operations such as:
+            - persist()
+            - find()
+            - merge()
+            - remove()
+            - flush()
+            - refresh()
+Hibernate's Session and JPA's EntityManager have overlapping functionality.
+
+Q11. What is the difference between Session and EntityManager?
+     Ans:
+      Session	                                                        EntityManager
+   -Hibernate-specific API	                                - Standard Jakarta Persistence API
+   -Provides Hibernate-specific features	                - Provides portable persistence operations
+   -Can use Hibernate-specific query and session features	- Uses standardized JPA operations
+   -Useful when Hibernate-specific functionality is needed	- Often preferred for portability
+
+Q12. What is the purpose of Configuration in Hibernate?
+     Ans: In traditional Hibernate bootstrapping, Configuration loads mapping and configuration information and helps build a SessionFactory.
+          Modern applications may use Hibernate's newer bootstrap APIs or configure Hibernate through JPA and Spring Boot
+          Hibernate's Session can be obtained from an EntityManager using Hibernate-specific APIs when necessary.
+
+Q13.What is a Dialect in Hibernate?
+    Ans: A Hibernate dialect tells Hibernate how to generate SQL appropriate for a particular database.
+
+Q14. What is hibernate.cfg.xml?
+     Ans: It is a traditional Hibernate configuration file that can specify settings such as database connection properties, dialect, and mapping configuration.
+          Spring Boot applications often configure database connectivity through application.properties or application.yml instead.
+
+Q15.What is hibernate.hbm2ddl.auto?
+    Ans: It controls schema management behavior when using Hibernate's schema tooling.
+            Common values include:
+               - none — no automatic schema action.
+               - validate — check whether the existing schema matches the mappings.
+               - update — attempt to update the schema.
+               - create — create the schema, potentially dropping existing objects first.
+               - create-drop — create the schema and drop it when the relevant lifecycle ends.
+    Interview tip: For production systems, prefer a controlled migration tool such as Flyway or Liquibase rather than relying on update to manage schema changes.
+
+Q16.What is an entity?
+    Ans: An entity is a Java class whose objects are persisted in a database.
+
+Q17.What is @Entity?
+    Ans: It marks a class as an entity managed by a JPA persistence provider.
+         A JPA entity generally needs a primary key and a public or protected no-argument constructor.
+
+Q18. What is @Table?
+     Ans: It specifies the database table associated with an entity.
+
+Q19.What is @Id?
+   Ans: It identifies the entity's primary key.
+
+Q20.What is @GeneratedValue?
+    Ans: It specifies how primary-key values are generated.
+             @Id
+             @GeneratedValue(strategy = GenerationType.IDENTITY)
+             private Long id;
+
+          Common strategies:
+             - IDENTITY — uses an identity column.
+             - SEQUENCE — uses a database sequence.
+             - TABLE — uses a table-based generator.
+             - AUTO — lets the persistence provider choose an appropriate strategy.
+ 
+Q21. What is the difference between IDENTITY and SEQUENCE?
+     Ans: 
+            IDENTITY	SEQUENCE
+        -Uses a database identity column	        - Uses a database sequence
+        -Common with MySQL auto-increment columns	- Common with PostgreSQL and Oracle
+        -Often needs an insert before the generated ID is known	- Can obtain sequence values before insertion
+        -May limit insert batching in some configurations	- Can support efficient batching, depending on configuration
+
+
+
+Q22. What is @Column?
+     Ans: It customizes the mapping of a Java field or property to a database column.
+             @Column(name = "student_name", nullable = false, length = 100)
+             private String name;
+
+Q23.What is @Transient?
+    Ans: It marks a field or property that should not be persisted by JPA.
+             @Transient
+             private int calculatedTotal;
+
+Q24.What is @Temporal?
+    Ans: Historically, it specified the SQL date/time representation of legacy Java types such as java.util.Date and Calendar.
+         It is not needed for modern Java Time types such as LocalDate, LocalDateTime, and Instant.
+
+Q25.What is @Lob?
+    Ans: It maps a field to a database large-object type, for example a large text value or binary content.
+             @Lob
+             private String description;
+  
+Q26.What is @Embedded?
+    Ans: It allows an embeddable object's fields to be stored as part of the owning entity's table.
+           @Embeddable
+           public class Address {
+                   private String city;
+                   private String state;
+           }
+
+          @Entity
+          public class Employee {
+                  @Id
+                  private Long id;
+
+                 @Embedded
+                 private Address address;
+           }
+   Hibernate checks the version during an update to detect conflicting changes made by concurrent transactions.
+
+Q27.What are the states of an entity in Hibernate?
+    Ans: The four commonly discussed states are:
+           1. Transient: The object is newly created and not managed by a persistence context.
+           2. Persistent/Managed: The object is associated with the current persistence context.
+           3. Detached: The object was managed previously but is no longer managed by that context.
+           4. Removed: The managed entity has been marked for deletion.
+               Example:
+                  Student student = new Student(); // Transient
+                  session.persist(student);         // Managed
+                  session.detach(student);          // Detached
+   The removed state can be reached by calling session.remove(student) or entityManager.remove(student) on a managed entity.
+
+Q28. What is a persistence context?
+     Ans: A persistence context is a collection of managed entity instances.
+          It tracks changes to managed objects and helps maintain one managed instance per entity identity within that context.
+             For example:
+                Student s1 = entityManager.find(Student.class, 1L);
+                Student s2 = entityManager.find(Student.class, 1L);
+         Within the same persistence context, s1 and s2 will normally refer to the same managed Java object.
+
+Q29. What is dirty checking?
+     Ans: Dirty checking is Hibernate's mechanism for detecting changes to managed entities and synchronizing those changes with the database.
+              Student student = entityManager.find(Student.class, 1L);
+               student.setName("Rahul");
+          If the entity remains managed and the transaction commits, Hibernate can detect the change and issue an SQL UPDATE without an explicit update call.
+          Important: Dirty checking is not the same as calling save() or update() manually.
+
+Q30. What is the difference between persist() and merge()?
+        persist()	                                merge()
+  - Makes a new entity managed	                -Copies state into a managed instance
+  - Intended for new entities	                -Commonly used with detached entities
+  - The supplied instance becomes managed       -The returned instance is managed
+  - Duplicate identity may cause an exception	-May update or insert depending on entity state and mapping
+
+    Example:
+       Student managedStudent = entityManager.merge(detachedStudent);
+    Do not assume that detachedStudent itself becomes managed. Use the returned managedStudent.
+
+Q31. What is the difference between save(), update(), and saveOrUpdate()?
+     Ans: These are Hibernate API concepts, and exact availability depends on the Hibernate version.
+            - save() is a legacy Hibernate API for saving an entity.
+            - update() is a legacy API for reattaching a detached entity; it is not part of JPA's EntityManager API.
+            - saveOrUpdate() is a legacy API that chooses an operation based on the entity's state and identifier.
+For modern JPA-oriented applications, learn persist(), merge(), remove(), and managed-entity dirty checking first. Do not use old Hibernate methods as if they were interchangeable with Spring Data JPA's save().
+
+Q32. What is the difference between get() and load()?
+     ans: In traditional Hibernate APIs:
+           - get() returns the entity or null if it does not exist.
+           - load() historically aimed to return a proxy and might delay discovering that the row does not exist.
+          Modern Hibernate versions have evolved their APIs, and the legacy load() methods are deprecated or removed depending on the version.
+         For interviews, explain the historical distinction, but use the APIs appropriate to your actual Hibernate version.
+
+Q33. What is find()?
+     Ans: EntityManager.find() retrieves an entity by its primary key.
+          Student student = entityManager.find(Student.class, 1L);
+       It returns null if no entity is found. It may return an entity already present in the persistence context without issuing another SQL query.
+
+Q34. What is detach()?
+     Ans: It removes an entity from the current persistence context.
+              entityManager.detach(student);
+          After detachment, ordinary changes to that object are no longer automatically synchronized through that persistence context.
+
+Q35. What is clear()?
+     Ans: It detaches all managed entities from the current persistence context.
+              entityManager.clear();
+          This can be useful during large batch-processing jobs, but unsynchronized changes should be handled carefully before clearing.
+
+Q36. What is refresh()?
+     Ans: It reloads the state of a managed entity from the database, overwriting its in-memory state.
+             entityManager.refresh(student);
+          Use it carefully because unsaved in-memory changes can be lost.
+
+Q37.What is flush()?
+    Ans: flush() synchronizes pending persistence-context changes with the database.
+
+Q38.What is the difference between flush() and commit()?
+       Flush	                                            Commit
+    - Synchronizes pending changes with the database	- Completes the transaction successfully
+    - Does not itself commit the transaction	        - Makes transactional changes durable, subject to database guarantees
+    - Can occur before commit	                        - Usually ends the transaction
+    - May reveal SQL or constraint errors early	        - Can fail because of transaction or database errors
+
+Q39.What is the owning side of a relationship?
+    Ans: The owning side is the side responsible for defining and synchronizing the relationship's database mapping.
+         For a typical bidirectional one-to-many/many-to-one relationship, the @ManyToOne side owns the foreign key.
+
+Q40.What is mappedBy?
+    Ans: mappedBy identifies the property that owns the association.
+            @OneToMany(mappedBy = "department")
+            private List<Employee> employees;
+         The value "department" refers to the Java property in the Employee class, not the database column name.
+
+Q41. What is @JoinColumn?
+     Ans: It specifies the foreign-key column used by an association.
+            @ManyToOne
+            @JoinColumn(name = "department_id")
+            private Department department;
+
+Q42. What is @JoinTable?
+     Ans: It specifies a join table used to represent an association, commonly for many-to-many relationships.
+          It can also be used for some other association mappings.
+
+Q43. What is a unidirectional relationship?
+     Ans: A relationship that can be navigated from one entity to the other, but not back through a mapped association.
+          Example: an Employee has a Department reference, but Department has no mapped collection of employees.
+
+Q44. What is a bidirectional relationship?
+     Ans: Both entities have mapped references to each other.
+            For example:
+              - Department has a list of employees.
+              - Employee has a reference to its department.
+Both sides should be maintained consistently in Java code.
+
+Q45. What is cascading in Hibernate?
+     Ans: Cascading propagates certain persistence operations from one entity to related entities.
+            Common cascade types:
+               - PERSIST
+               - MERGE
+               - REMOVE
+               - REFRESH
+               - DETACH
+               - ALL
+           Example:
+              @OneToMany(
+                 mappedBy = "department",
+                cascade = CascadeType.ALL
+              )
+          private List<Employee> employees;
+     Use REMOVE and ALL carefully. Deleting a parent should not accidentally delete shared or independently managed records.
+
+
+Q46.What is lazy loading?
+    Ans: Lazy loading delays loading an associated entity or collection until it is accessed, when supported by the mapping and persistence context.
+          @OneToMany(fetch = FetchType.LAZY)
+          private List<Employee> employees;
+        It can reduce unnecessary database work, but careless access may generate many additional queries.
+Q47.What is eager loading?
+    Ans: Eager loading specifies that an association should be fetched eagerly according to the mapping's fetch semantics.
+              @ManyToOne(fetch = FetchType.EAGER)
+              private Department department;
+          Eager does not necessarily mean that Hibernate will always use one SQL join. It may fetch eagerly using additional queries.
+
+Q48.What are the default fetch types for relationships?
+    Ans: For standard JPA mappings:
+            Relationship	Default fetch type
+             -@OneToOne	        EAGER
+             -@ManyToOne	EAGER
+             -@OneToMany	LAZY
+             -@ManyToMany	LAZY
+
+Q49.What is LazyInitializationException?
+    Ans: It commonly occurs when Hibernate needs to initialize a lazy association but the required persistence context is no longer available.
+         For example, an entity is loaded inside a transaction, but its lazy collection is accessed after the session has closed.
+               Possible solutions include:
+                  - Fetch the required data within the transaction.
+                  - Use a fetch join.
+                  - Use an entity graph.
+                  - Return a DTO containing the needed data.
+                  - Design transaction boundaries correctly.
+              Avoid making every association eager as a universal solution.
+
+
+Q50.What is HQL?
+    Ans: HQL stands for Hibernate Query Language. It queries entity classes and their mapped properties rather than directly querying database table names and column names.
+          Example:
+              Query<Student> query = session.createQuery(
+                  "from Student where age > :age",
+                  Student.class
+              );
+               query.setParameter("age", 18);
+               List<Student> students = query.getResultList();
+
+          HQL	                                                    SQL
+        Works primarily with entity names and properties    -Works with tables and columns
+        Designed for Hibernate's object model	            -Designed for relational database operations
+        Can provide database portability	            -May use database-specific syntax
+        Hibernate translates HQL to SQL	                    -SQL is executed by the database
+
+Q51.What is JPQL?
+    Ans: JPQL stands for Jakarta Persistence Query Language. It is the standardized query language for querying entities and their mapped properties.
+         HQL has Hibernate-specific extensions beyond standard JPQL.
+
+Q52.What is JPQL?
+    Ans: JPQL stands for Jakarta Persistence Query Language. It is the standardized query language for querying entities and their mapped properties.
+         HQL has Hibernate-specific extensions beyond standard JPQL.
+
+Q53. What is a native SQL query?
+     Ans: A native SQL query is SQL written directly for the target database.
+            Query query = entityManager.createNativeQuery(
+                  "SELECT * FROM students WHERE age > :age",
+                   Student.class
+            );
+
+           query.setParameter("age", 18);
+Native queries are useful when database-specific SQL or advanced database features are needed.
+
+Q54. What is the Criteria API?
+     Ans: The Criteria API allows queries to be built programmatically using Java objects and expressions rather than assembling the whole query as a string.
+          It is useful for dynamic filtering and type-safe query construction.
+Q55. What is a named query?
+     Ans: A named query is a query declared with a name and later executed using that name.
+             @NamedQuery(
+                   name = "Student.findAll",
+                   query = "SELECT s FROM Student s"
+              )
+          You can execute it using the appropriate query API.
+
+Q56.What is a fetch join?
+    Ans: A fetch join loads an association as part of a query.
+           List<Department> departments = entityManager.createQuery(
+                   "SELECT DISTINCT d FROM Department d " +
+                   "LEFT JOIN FETCH d.employees",
+                    Department.class
+           ).getResultList();
+        Fetch joins are useful for avoiding N+1 queries, but collection fetch joins can create duplicate root rows and interact poorly with pagination.
+
+Q57.What is the N+1 query problem?
+    Ans: Suppose you fetch 10 departments with one query. Then, when you access each department's employees, Hibernate runs another query for each department.
+           You may end up with:
+               - 1 query to load departments.
+               - 10 queries to load employees.
+            Total: 11 queries.
+         Solutions include:
+            - Fetch joins.
+            - Entity graphs.
+            - Batch fetching.
+            - DTO projections.
+            - Querying the required data directly.
+
+Q58. What is caching in Hibernate?
+     Ans: Caching stores data or entity state so that Hibernate can avoid repeatedly retrieving the same information from the database.
+          Hibernate has first-level and second-level caching, and query caching is another optional feature.
+
+Q59. What is first-level cache?
+     Ans: The first-level cache is associated with a Hibernate Session or JPA persistence context.
+          It is enabled by default.
+              Student s1 = entityManager.find(Student.class, 1L);
+              Student s2 = entityManager.find(Student.class, 1L);
+          Within the same persistence context, Hibernate can return the same managed instance without issuing a second entity-loading query.
+
+Q60. What is second-level cache?
+     Ans:The second-level cache is associated with the SessionFactory or persistence-unit infrastructure and can be shared across sessions.
+         It is optional and requires appropriate configuration and a cache provider or integration.
+
+Q61. What is the difference between first-level and second-level cache?
+       First-level cache	                    Second-level cache
+   -Associated with a persistence context    -Shared across persistence contexts
+   -Enabled by default	                     -Must be configured
+   -Holds managed entity instances	     -Stores cached entity data or state
+   -Ends with the persistence context	     -Can persist across sessions
+   -Maintains persistence-context identity   -Helps reduce repeated database reads
+
+Q85. What is query cache?
+     Ans: Hibernate's query cache can cache query-result information. It is separate from caching entity data.
+          It is optional and must be configured appropriately. Query cache is most useful when queries are repeated and the underlying data changes relatively infrequently.
+
+Q86. What is the difference between query cache and second-level cache?
+     Ans: - Second-level cache: Caches entity data and, where supported, collection data.
+          - Query cache: Caches information about query results.
+          A cached query result may still need entity data to be obtained from the second-level cache or database.
+
+Q87. What is cache concurrency strategy?
+     Ans: It controls how cached data behaves under concurrent access and updates.
+          Common Hibernate cache strategies include:
+              - READ_ONLY
+              - NONSTRICT_READ_WRITE
+              - READ_WRITE
+              - TRANSACTIONAL
+          The appropriate strategy depends on whether the data changes, the required consistency, and the cache provider's capabilities.
+
+Q88. How do you enable second-level caching?
+      At a high level:
+           1. Configure Hibernate's second-level cache.
+           2. Integrate a compatible cache provider.
+           3. Configure which entities or collections should be cached.
+           4. Choose an appropriate concurrency strategy.
+           5. Test invalidation and consistency behavior.
+                  Example annotation:
+                     @Cacheable
+                     @Entity
+                     public class Department {
+                          @Id
+                          private Long id;
+                     }
+     @Cacheable alone does not guarantee that a functioning Hibernate second-level cache has been configured.
+
+
+Q89. What is transaction management in Hibernate?
+     Ans: Transaction management ensures that related database operations are performed within a defined transaction boundary.
+          A transaction is typically expected to follow ACID principles:
+            - Atomicity
+            - Consistency
+            - Isolation
+            - Durability
+
+Q90. What is @Transactional?
+     Ans: @Transactional is commonly used in Spring applications to define transaction boundaries.
+          @Service
+          public class StudentService {
+
+         @Transactional
+         public void updateStudent() {
+           // Read and modify entities
+        }
+    }
+
+
+
+Q91. What happens if an exception occurs inside @Transactional?
+     Ans: In Spring's default transaction configuration, unchecked exceptions and errors generally trigger rollback. Checked exceptions do not automatically trigger rollback unless configured.
+              For example:
+                @Transactional(rollbackFor = Exception.class)
+                public void saveStudent() throws Exception {
+                     // Database operations
+                 }
+          The exact behavior also depends on transaction propagation, proxying, and the transaction manager.
+
+Q92. What is optimistic locking?
+     Ans: Optimistic locking detects conflicting modifications without requiring a long-held database lock throughout the transaction.
+              @Version
+              private Long version;
+          When a transaction updates the entity, Hibernate checks the version. If another transaction has already changed it, the update can fail with an optimistic locking exception.
+
+Q93. What is pessimistic locking?
+     Ans: Pessimistic locking uses database locks to prevent conflicting transactions from modifying data concurrently.
+          Example:
+             Student student = entityManager.find(
+             Student.class,
+             1L,
+             LockModeType.PESSIMISTIC_WRITE
+         );
+       The actual locking behavior depends on the database and transaction configuration.
+
+Q94. What is the difference between optimistic and pessimistic locking?
+       Optimistic locking	                         Pessimistic locking
+     -Detects conflicting updates	            -Uses locks to restrict conflicting access
+     -Often suitable when conflicts are uncommon    -Useful when conflicts are frequent or must be prevented
+     -Commonly implemented using @Version	    -Commonly implemented using database locking
+     -Can fail at update time	                    -Can cause waiting, lock contention, or deadlocks
+
+Q95. What is transaction isolation?
+     Ans: Transaction isolation determines how concurrent transactions interact and what intermediate or committed data they can observe.
+             Common levels are:
+                  - Read Uncommitted
+                  - Read Committed
+                  - Repeatable Read
+                  - Serializable
+         Actual behavior and support depend on the database.
+
+Q96. What is transaction propagation in Spring?
+     Ans: Propagation defines how a transactional method behaves when another transaction already exists.
+             Important values:
+                - REQUIRED
+                - REQUIRES_NEW
+                - SUPPORTS
+                - MANDATORY
+                - NOT_SUPPORTED
+                - NEVER
+                - NESTED
+         For example, REQUIRED typically joins an existing transaction or creates a new one.
+
+Q97. What is a deadlock?
+     Ans: A deadlock occurs when transactions hold locks that each other needs, preventing progress.
+          Ways to reduce the risk include:
+            - Access records in a consistent order.
+            - Keep transactions short.
+            - Add appropriate indexes.
+            - Avoid unnecessary locking.
+            - Retry appropriate transactions when the database reports a deadlock.
+
+Q98. What is the difference between a database transaction and a Hibernate session?
+     Ans: A Hibernate session represents a persistence context and interaction with Hibernate.
+          A database transaction represents an atomic unit of database work.
+          A session can participate in multiple transactions during its lifetime, but a session is not itself a transaction.
+

@@ -1,0 +1,142 @@
+   **Hibernate:
+       -Hibernate is an ORM (Object-Relational Mapping) framework for Java. 
+        It helps us interact with relational databases using Java objects instead of writing JDBC code for every database operation.
+ 
+         Advantage of Hibernate: 
+          - Reduces repetitive JDBC code.
+          - Supports object-oriented database operations.
+          - Supports caching.
+          - Supports transaction management and integration with transaction frameworks.
+          - Supports relationships between entities.
+          - Supports lazy loading.
+          - Provides database portability.
+          - Supports HQL and Criteria queries.
+          - Supports automatic dirty checking.
+          - Integrates with Spring Boot and Spring Data JPA.
+
+       Dis-Advantage:
+         - It can be difficult to understand initially.
+         - Poorly designed queries can cause performance problems.
+         - Lazy loading can cause LazyInitializationException.
+         - ORM-generated SQL may not be optimal for every use case.
+         - Complex database-specific queries may still require native SQL.
+         - N+1 query problems can affect performance. 
+
+           JDBC	                                Hibernate
+       - Low-level database API	           - ORM framework
+       - Developers commonly write         - Generates SQL for many operations
+         SQL manually.
+       - Manual row-to-object 	           - Maps result rows to entity objects
+         mapping is common.
+       - No built-in ORM entity cache	   - Supports first-level and second-level caches
+       - More boilerplate code	           - Less repetitive code
+       - Database-specific SQL may be needed  - Offers database portability, subject to dialect and query differences 
+
+    Architecture of Hibernate: 
+     - Hibernate architecture is divided into multiple layers that work together to simplify communication between Java applications and databases
+     - The Hibernate architecture includes many objects such as persistent object, session factory, transaction factory, connection factory, session, transaction etc.
+
+      4 layer of Architecture:
+         1. Java Application layer: layer contain classes, business logic, user interaction that use hibernate API to perform database operations.
+         2. Hibernate layer: - these layer contain core component such as Session,  SessionFactory, Transaction, Query, and Configuration.
+                               it manages object relational mapping (ORM) and handle communication between java object and databse.
+         3. Back-end API layer: these layer consiste of JDBC and JTA and other supporting APIs used by hibernate.
+                               -it act as Bridge between hibernate and database that provide services such transaction management and database connectivity.
+         4. Database layer: this is bottom layer which contain actual database system such as MySQL,
+
+   Dialect: dialect specify which database used in hibernate so that it can generate appropriate type of sql statement.
+
+<-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+     ** Inheritance of Mapping:
+          - Inheritance mapping is the process of mapping a Java inheritance hierarchy to database tables.
+            In reletional databse such as MySql we store data in tabe and tables do not directly support javas class inheritance.
+            hibernate solve these problem by providing different inheritance mapping technich.
+
+          1. Table per hierarchy(single table inheritance): we map all data of parent class and child class in one table
+                                                 here, an extra column (also known as discriminator column) is created in the table to identify the class.
+                        eg: their is 3 classes 
+                              1.emplyee class:
+                                   import jakarta.persistence.*;
+
+                                   @Entity
+                                   @Inheritance(strategy = InheritanceType.SINGLE_TABLE)
+                                   @DiscriminatorColumn(name = "employee_type")
+                                   public class Employee {
+
+                                         @Id
+                                         @GeneratedValue(strategy = GenerationType.IDENTITY)
+                                         private Long id;
+
+                                         private String name;
+                                         private double salary;
+                                   }
+
+                              2.Developer class:
+                                    @Entity
+                                    @DiscriminatorValue("DEVELOPER")
+                                    public class Developer extends Employee {
+
+                                       private String programmingLanguage;
+                                    }
+
+                              3. Manager class:
+                                     @Entity
+                                     @DiscriminatorValue("MANAGER")
+                                     public class Manager extends Employee {
+
+                                       private int teamSize;
+                                     }
+
+                               all data store in one table that is Employee table
+                                   id	name	salary	employee_type	programmingLanguage	teamSize
+                                   1	Rahul	40000	DEVELOPER	Java	                NULL
+                                   2	Priya	60000	MANAGER	        NULL	                8
+                                   3	Amit	35000	DEVELOPER	Python	                NULL
+
+                               here all class data store in one table and their is another column in table employe table which tell 
+
+                          Advantages
+                             - Simple table structure.
+                             - No joins are required to retrieve inherited and child-specific fields.
+                             - Queries across the whole hierarchy can be efficient.
+ 
+                         Disadvantages
+                             - Many columns may contain NULL.
+                             - The table can become wide if child classes have many different fields.
+                             - Child-specific database constraints can be harder to enforce.
+
+         2. Join Table inheritance:
+                      in these type hibernate creates differen table for child and parent and child table shares primery key of corresponding parent and 
+                      key also act as foreign key refference to parent.
+                      @inheritance(strategy = InheritanceTyper.JOINED)
+
+                        Advantages
+                           - Less redundant storage of inherited fields.
+                           - The parent and child properties are stored in their respective tables.
+                           - Child-specific columns can have appropriate constraints.
+
+                       Disadvantages
+                           - Retrieving a child can require joins.
+                           - Queries over an entire hierarchy can be more complex.
+                           - Inserts and deletes often involve multiple tables.
+
+        3. Table per class()              
+              In this strategy, each concrete child class gets its own table, and that table contains:
+                  1. Inherited properties from the parent.     
+                  2. Properties defined in the child class. 
+                @Inheritance(strategy = InheritanceType.TABLE_PER_CLASS)
+
+            
+<---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+     Hibernat Mapping:
+         Collection mapping: 
+            We can map collection elements of Persistent class in Hibernate. You need to declare the type of collection in Persistent class from one of the following types:
+
+            - Persistent Class
+               - The persistent class should be defined like this for collection element.
+                     java.util.List
+                     java.util.Set
+                     java.util.SortedSet
+                     java.util.Map
+                     java.util.SortedMap
+                     java.util.Collection

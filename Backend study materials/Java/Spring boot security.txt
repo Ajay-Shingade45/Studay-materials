@@ -1,0 +1,704 @@
+
+<------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+   ** Spring Security **
+
+   ** Spring security :-
+         -Spring Security is a security framework for Spring applications 
+          that provides authentication, authorization, and protection against common security attacks.
+        -It supports security for:
+             Spring MVC, Spring Boot, REST APIs, Microservices
+             Web applications, Reactive applications, OAuth2, OpenID Connect, JWT, LDAP, SAML
+             Method-level authorization.
+
+        1. Common security attacks
+
+            1. SQL Injection
+               Ans: An attacker inserts malicious SQL into an input field to manipulate database queries.
+                    Example: Entering specially crafted SQL into a login form to bypass authentication or access unauthorized data.
+                    Prevention: Use parameterized queries, PreparedStatement, and safe JPA/Hibernate query practices.
+
+            2. Cross-Site Scripting (XSS)
+               Ans: An attacker injects malicious JavaScript into a web page that executes in another user's browser.
+                    Example: A comment contains a script that steals information accessible to the page.
+                    Prevention: Output encoding, safe rendering, and Content Security Policy (CSP).
+
+            3. Cross-Site Request Forgery (CSRF)
+               Ans: An attacker tricks an authenticated user's browser into sending an unwanted request to a website.
+                    Example: A user is logged into a banking website and is tricked into submitting an unauthorized transfer request.
+                    Prevention: CSRF tokens and appropriate cookie settings. Spring Security provides CSRF protection.
+
+            4. Brute-Force Attack
+               Ans: An attacker repeatedly tries different passwords until the correct one is found.
+               Example: Trying thousands of password combinations against an admin login.
+               Prevention: Rate limiting, login throttling, MFA, and strong password policies.
+
+            5. Broken Access Control / Privilege Escalation
+               Ans: A user accesses data or functionality they are not authorized to use.
+                     Example: A normal user accesses an admin-only API or views another customer's private records.
+                    Prevention: Role-based authorization, ownership checks, and method-level security such as @PreAuthorize.
+
+            6. Session Hijacking
+                Ans: An attacker obtains a user's session identifier and uses it to impersonate that user.
+                     Prevention: HTTPS, secure session cookies, session ID rotation, and appropriate session expiration.
+
+      ** Authentication vs Authorization:-
+         Authentication: it verify who are you check credetials correct or not.
+         Authorization : it what perssion account holder has. And Allow only those, check role such as admin, user, superadmin.
+
+     ** Spring Boot Architecture:- 
+              
+                                  Client
+                                    |
+                                    | HTTP Request
+                                    ↓
+                            Servlet Container
+                                    |
+                                    ↓
+                             FilterChainProxy
+                                    |    filterChainProxy select Appropriate securityFilterChain 
+                                    ↓
+                            SecurityFilterChain
+                                    |
+                                    ├── SecurityContextHolderFilter
+                                    ├── CsrfFilter
+                                    ├── LogoutFilter
+                                    ├── UsernamePasswordAuthenticationFilter
+                                    ├── BearerTokenAuthenticationFilter
+                                    ├── BasicAuthenticationFilter
+                                    ├── AnonymousAuthenticationFilter
+                                    ├── ExceptionTranslationFilter
+                                    └── AuthorizationFilter
+                                    |
+                                    ↓
+                               Controller
+                                    |
+                                    ↓
+                                 Service
+                                    |
+                                    ↓
+                                Repository
+
+        ** Spring security Filter:-
+             - A Servlet Filter intercepts HTTP requests before they reach your controller.
+             - Security filters can:  inspect request, extract credentials, authenticate users,
+                                      create SecurityContext, check authorization, protect against CSRF,
+                                      handle logout, process JWT, handle exceptions.
+
+       ** SecurityFilterChain:-
+              - A SecurityFilterChain defines how incoming HTTP requests should be secured.
+                  
+                  @Configuration
+                  @EnableWebSecurity
+                   public class SecurityConfig {
+ 
+                            @Bean
+                            SecurityFilterChain securityFilterChain(HttpSecurity http)
+                                 throws Exception {
+
+                                       http
+                                       .authorizeHttpRequests(auth -> auth
+                                           .requestMatchers("/public/**").permitAll()
+                                           .requestMatchers("/admin/**").hasRole("ADMIN")
+                                           .anyRequest().authenticated()
+                                    );
+
+                             return http.build();
+                           }
+                         }
+
+              - Why do we define SecurityFilterChain as a Bean?
+                  - Because Spring Security needs a configuration object that determines:
+
+                            Which requests are public?
+                            Which require authentication?
+                            Which roles are required?
+                            Which authentication mechanism is used?
+                            Is CSRF enabled?
+                            Is CORS enabled?
+                            How is login handled?
+                            How is logout handled?
+                            How are exceptions handled?
+
+        ** Authentication architecture
+              - This is the architecture you should understand deeply:
+                            User
+			     |
+                             | username + password
+                             ↓
+                     Authentication Filter
+                             |
+                             ↓
+                     Authentication object
+                             |
+                             ↓
+                   AuthenticationManager
+                             |
+                             ↓
+                   AuthenticationProvider
+                             |
+                             ↓
+                    UserDetailsService
+                             |
+                             ↓
+                          Database
+                             |
+                             ↓
+                        UserDetails
+                             |
+                             ↓
+                      PasswordEncoder
+                             |
+                             ↓
+                  Authentication successful
+                             |
+                             ↓
+                     SecurityContext
+                             |
+                             ↓
+                   SecurityContextHolder
+
+       1.Authentication object:- 
+           - Spring Security represents authentication using:
+
+                      Authentication
+
+                      It contains information such as: Principal, Credentials, Authorities, Authenticated status
+
+                      Example conceptual object:
+                              Authentication
+                         ---------------------
+                             principal = ajay
+                             credentials = password
+                             authorities = ROLE_USER
+                             authenticated = true
+
+       2.Principal:-
+               - Principal represents the currently authenticated user.
+                     Example:
+                          Authentication authentication =
+                                  SecurityContextHolder
+                                      .getContext()
+                                      .getAuthentication();
+
+                          Object principal = authentication.getPrincipal();
+
+                         You can obtain the current user.
+
+                 In a controller:
+                           @GetMapping("/profile")
+                            public String profile(Authentication authentication) {
+
+                                         return authentication.getName();
+                            }
+
+        3.GrantedAuthority:- 
+              - GrantedAuthority represents permissions/roles associated with an authenticated user.
+                such as ROLE_ADMIN, ROLE_USER, READ, WRITE, DELETE.
+
+              - The interface fundamentally exposes:
+                         String getAuthority();
+
+
+       4.AuthenticationManager: 
+              - The AuthenticationManager is responsible for authenticating an Authentication request.
+                       Main method:
+                             Authentication authenticate(Authentication authentication)
+
+       5.AuthenticationProvider             
+           - An AuthenticationProvider performs a particular type of authentication.
+                 Example:
+                        AuthenticationManager
+                                 |
+                                 +---- DaoAuthenticationProvider
+                                 |
+                                 +---- JwtAuthenticationProvider
+                                 |
+                                 +---- custom provider
+
+            For username/password authentication, a common implementation is:
+                             DaoAuthenticationProvider
+            For JWT resource-server authentication:
+
+            * JwtAuthenticationProvider
+                      - The JWT resource-server architecture uses JwtAuthenticationProvider, which uses a JwtDecoder and JwtAuthenticationConverter.
+
+       6.UserDetailsService
+            - Loads user-specific data (username, password, roles) from a data source like a database.
+            - Returns a UserDetails object.
+            - Used primarily by providers like DaoAuthenticationProvider.
+          ex.
+              @Configuration
+              public class UserConfig {
+
+                    @Bean
+                    public UserDetailsService userDetailsService(PasswordEncoder encoder) {
+                              return new InMemoryUserDetailsManager(
+                                                 User.withUsername("john")
+                                                     .password(encoder.encode("password"))
+                                                     .roles("USER")
+                                                     .build(),
+                                                User.withUsername("admin")
+                                                    .password(encoder.encode("admin123"))
+                                                    .roles("ADMIN")
+                                                    .build()
+                                          );
+                                     }
+                             }
+              UserDetails: It is an interface that represents the authenticated user in Spring Security. 
+                           It acts as a container for user-related information required during authentication and authorization. It typically includes:
+
+                                    Username
+                                    Password
+                                    Roles / Authorities
+                                    Account status (enabled, locked, expired, etc.)
+
+       7.PasswordEncoder:- 
+             Ensures secure password storage and validation.
+             Encodes raw passwords into secure hashes before saving/validation.
+                  Example:
+                       @Configuration
+                       public class PasswordConfig {
+
+                           @Bean
+                           public PasswordEncoder passwordEncoder() {
+                             return new BCryptPasswordEncoder(); // Strong hashing
+                          }
+                       }
+
+              - When registering:
+                    String encodedPassword =
+                              passwordEncoder.encode(rawPassword);
+                    Store:
+                       encodedPassword
+                          not:
+                           rawPassword
+       
+               - Why can't we decrypt BCrypt?
+                       - Because BCrypt is a one-way password hashing algorithm, not normal encryption.
+                              You don't do:
+                                       decrypt(password)
+
+                              Instead:
+                                   passwordEncoder.matches(
+                                               rawPassword,
+                                               storedHash
+                                             );
+                  
+                   - Why should passwords be hashed?
+                       - Because if your database is compromised, storing plaintext passwords would expose users immediately.
+
+         ** Default Spring Security behavior:
+                       - If Spring Security is added and you don't configure authentication yourself, Spring Boot can provide default security behavior.
+                         Boot can generate a default user and password.
+                       - But in a real application, you generally create your own: UserDetailsService, PasswordEncoder, SecurityFilterChain.
+ 
+        8.SecurityContextHolder
+           - Stores the SecurityContext for the current request/thread. And holds the Authentication object, which contains:
+                     Principal: Represents the logged-in user (username or user object).
+                     Authorities: Roles/permissions granted to the user.
+                          Example:
+                              @RestController
+                              public class UserController {
+
+                                           @GetMapping("/me")
+                                           public String getCurrentUser() {
+                                                Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
+                                                return "Logged in as: " + authentication.getName() +   " | Roles: " + authentication.getAuthorities();
+    }
+}
+
+       How It Works Internally
+         - A client sends an HTTP request to the application.
+         - The request passes through the Security Filter Chain where multiple security filters are applied.
+         - The Authentication Manager receives the request and delegates authentication to the appropriate Authentication Provider.
+         - The Authentication Provider validates credentials using UserDetailsService and PasswordEncoder (if required).
+         - On successful authentication, user details are stored in SecurityContextHolder.
+         - Authorization is performed using the stored principal and authorities to check access permissions.
+         - If all checks pass, the request reaches the controller and an HTTP response is returned.
+
+    9. 
+<------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+  ** Method Level Security:
+        - we can secure method Along with securing URLs and endpoints, Spring Security also supports method-level security to protect specific methods directly.
+                 Provides role-based access control on specific methods.
+                 Protects service-layer business logic from unauthorized access.
+                 Uses annotations for declarative and cleaner security configuration.  
+        - @EnableMethodSecurity annotation used to enable method level annotaion add these is SecurityConfig class now in application we can add method level security.
+
+         hasAnyRole(): Checks whether the authenticated user has a specific role to access the endpoint.
+         hasRole(): Allows access if the user has any one of the specified roles.
+         hasAuthority(): Checks whether the user has a specific authority or permission.
+         hasAnyAuthority(): Allows access if the user has any one of the specified authorities
+         authenticated(): Allows access only to authenticated (logged-in) users.
+         anonymous(): Allows access only to users who are not authenticated or logged in.
+
+  * Spring security Annotation:
+       1. @Secure: use to restrict acess based on specific role.
+                    eg. 
+                       @Secured({"ROLE_ADMIN", "ROLE_USER"})
+                       @GetMapping("/home")
+                       public String home() {
+                             return "Home Page";
+                       }
+
+       2.@PreAuthorize: use for method-level security before method execution.
+                         eg.
+                           @PreAuthorize("hasRole('ADMIN')")
+                           @GetMapping("/admin")
+                           public String admin() {
+                                 return "Admin Panel";
+                           }
+
+      3.@PostAuthorize: Security check is done after method execution, Useful when return object must be validated.
+                           eg.
+                              @PostAuthorize("returnObject.owner == authentication.name")
+                              public String getData() {
+                                   return "Secure Data";
+                               }
+
+     4.@PreFilter: Filters input collection before method execution, Works on lists, arrays, collections
+                     eg.
+                         @PreFilter("filterObject.owner == authentication.name")
+                         public void process(List<String> data) {
+                                 // filtered data is passed here
+                           }
+
+     5. @PostFilter: Filters output collection after method execution, Ensures only authorized data is returned
+                       eg.
+                           @PostFilter("filterObject.owner == authentication.name")
+                           public List<String> getAllData() {
+                                return dataService.findAll();
+                            }
+
+     6. @RolesAllowed: Works similar to @Secured but more portable, Can be used across different security frameworks
+                         eg.
+                             @RolesAllowed({"ROLE_ADMIN", "ROLE_EDITOR"})
+                             @GetMapping("/dashboard")
+                             public String dashboard() {
+                                      return "Dashboard";
+                             }
+
+     7. @AuthenticationPrincipal: Injects the currently logged-in user, Used in controllers and services, Gives access to UserDetails
+                                     eg.
+                                        @GetMapping("/profile")
+                                        public String profile(@AuthenticationPrincipal UserDetails user) {
+                                                 return user.getUsername();
+                                        }
+
+     8. RoleHierarchy: Used to define role inheritance (admin > editor > user), Configured using a bean, not annotation
+                        Note: This is not an annotation; it is configured as a Spring Security bean to define role inheritance in the application.
+                             eg. 
+                                  @Bean
+                                  public RoleHierarchy roleHierarchy() {  
+                                                RoleHierarchyImpl hierarchy = new RoleHierarchyImpl();
+                                                hierarchy.setHierarchy("ROLE_ADMIN > ROLE_EDITOR > ROLE_USER");
+                                                return hierarchy;
+                                  }
+
+<-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+    ** Session-Based Authentication:- 
+            - Traditional web applications often use sessions.
+                             Flow:
+                                    Login
+                                      ↓
+                                Authentication
+                                      ↓
+                               Session created
+                                      ↓
+                                  Session ID
+                                      ↓
+                          Browser stores session cookie
+                                      ↓
+                          Future requests contain cookie
+
+                   Example:
+                        Cookie: JSESSIONID=ABC123     
+            - Server uses the session to identify the authenticated user.
+
+
+    ** Stateless Authentication: 
+             - Session-based authentication
+             - Traditional web applications often use sessions.
+                           Flow:
+                                  Login
+                                     ↓
+                               Authentication
+                                     ↓
+                                Session created
+                                     ↓
+                                Session ID
+                                     ↓
+                         Browser stores session cookie
+                                     ↓
+                       Future requests contain cookie
+
+               -  Example:
+                         Cookie: JSESSIONID=ABC123 
+                    - Server uses the session to identify the authenticated user.
+
+               * Statefull vs Stateless:
+                         | Stateful              | Stateless                          |
+                         | --------------------- | ---------------------------------- |
+                         | Server stores session | Server doesn't need session        |
+                         | Session ID            | JWT/access token                   |
+                         | Cookie commonly used  | Authorization header commonly used |
+                         | Traditional web apps  | REST APIs/microservices            |
+                         | Server-side session   | Token contains claims              |
+
+   **  Authorization
+             - Authorization determines whether an authenticated user can access something. 
+             - Spring Security supports both request-based and method-based authorization.
+                    Example:
+                        .requestMatchers("/admin/**")
+                        .hasRole("ADMIN")
+            
+             * permitAll():-
+                  Means: Anyone can access this endpoint.
+                      Example:
+                         .requestMatchers(
+                                    "/login",
+                                    "/register",
+                                    "/public/**"
+                          ).permitAll()
+
+            * authenticated():- 
+                   Means: User must be authenticated.
+                      .anyRequest().authenticated()
+
+            * hasRole():-
+                  used to define role.
+                     Example:
+                         .hasRole("ADMIN")
+
+            * hasAuthority()
+                 - Unlike hasRole, authority is specified directly.
+                        .hasAuthority("READ_USER")
+                   If user has:  READ_USER  access is granted.
+
+                 Role vs Authority: 
+                    Role
+                        Represents a broad category: ROLE_ADMIN, ROLE_USER, ROLE_MANAGER
+                    Authority
+                        Represents a permission: READ_USER, CREATE_USER, UPDATE_USER, DELETE_USER
+
+            * requestMatchers
+                 - Modern Spring Security configuration:
+                        http
+                         .authorizeHttpRequests(auth -> auth
+                         .requestMatchers("/public/**")
+                         .permitAll()
+                         .requestMatchers("/admin/**") 
+                         .hasRole("ADMIN")
+                         .requestMatchers("/user/**")
+                         .hasAnyRole("USER", "ADMIN")
+                         .anyRequest()
+                         .authenticated()
+                      );
+
+             * Rule ordering
+                       Suppose:
+                          .requestMatchers("/**").permitAll()
+                          .requestMatchers("/admin/**").hasRole("ADMIN")
+
+                      - The first rule can make the second rule ineffective.
+                                Better:
+                                    .requestMatchers("/admin/**").hasRole("ADMIN")
+                                    .requestMatchers("/public/**").permitAll()
+                                    .anyRequest().authenticated()
+
+
+             * Exception handling
+                  - Two important concepts:
+                         AuthenticationException
+                         AccessDeniedException
+                  - Authentication failure
+                         - User isn't authenticated.
+                       Usually results in:
+                            401 Unauthorized
+                  - Authorization failure
+                         - User is authenticated but doesn't have permission.
+                       Usually:
+                            403 Forbidden
+                   Remember:
+                       401 → Authentication problem
+                       403 → Authorization problem
+
+              * AuthenticationEntryPoint
+                     - Used when authentication is required but the user isn't authenticated.
+                          Concept: 
+                                Unauthenticated
+                                       ↓
+                             AuthenticationEntryPoint
+                                       ↓
+                                      401
+                           Example:
+                              .exceptionHandling(exception ->
+                               exception.authenticationEntryPoint(
+                                     customAuthenticationEntryPoint
+                                      )
+                                    )
+
+             * AccessDeniedHandler
+                       - Used when an authenticated user doesn't have sufficient permission.
+                                  Authenticated
+                                        ↓
+                              Insufficient authority
+                                        ↓
+                                AccessDeniedHandler
+                                        ↓
+                                       403
+
+
+   ** CSRF = Cross-Site Request Forgery :-
+             - It is a web security attack where an attacker tricks a logged-in user's browser into sending an unwanted request to a website.
+           
+          1. Should you disable CSRF:
+               - CSRF protection is primarily relevant when the browser automatically sends authentication credentials, such as cookies. 
+                 For a stateless API using an Authorization header containing a bearer token, CSRF may not be necessary in the same way, 
+                 but the decision depends on the authentication architecture
+          
+          CRSF Protection:- 
+                CSRF protection is a security mechanism that makes the server verify that a state-changing request 
+                actually originated from the legitimate application/page.
+
+          The most common technique is:
+              * CSRF Token
+                    -The server generates a secret/random token.
+                       For example:
+                             csrfToken = X7K92PAB81
+                        - The legitimate application includes this token in the request.
+                        - The server checks:
+                                  Received token == Expected token
+                                   If yes:
+                                         Request allowed
+                                   If no:
+                                         Request rejected
+                   
+                 - How CSRF token prevents the attack
+                       Let's modify our bank example.
+                           - The bank gives the legitimate page a CSRF token:
+                                    X7K92PAB81
+                           - The legitimate form contains:
+                                  <form action="/transfer" method="POST">
+                                          <input type="hidden" name="_csrf" value="X7K92PAB81">
+                                          <input type="text" name="to">
+                                          <input type="text" name="amount">
+                                         <button>Transfer</button>
+                                   </form>
+
+                            - When you legitimately submit the form:
+                                                      POST /transfer     
+                                                      Cookie: JSESSIONID=ABC123
+
+                                                      _csrf=X7K92PAB81
+                                                       to=friend
+                                                       amount=1000
+                                                       Server checks:
+                                              Cookie → authenticated?       YES
+                                              CSRF token → correct?         YES
+                                                 Therefore:
+                                                      REQUEST ACCEPTED
+
+
+              * CSRF token flow: 
+                         The entire process is:
+                                           LEGITIMATE USER
+
+                                                ↓
+                                           GET /transfer
+                                                ↓
+                                              Server
+                                                ↓
+                                       Generates CSRF token
+                                                ↓
+                                           HTML + token
+                                                ↓
+                                             Browser
+                                                ↓
+                                        User submits form
+                                                ↓
+                                           POST /transfer
+                                                ↓
+                                        CSRF token included
+                                                ↓
+                                             Server
+                                                ↓
+                                        Token verification
+                                           /       \
+                                         YES       NO
+                                          ↓         ↓
+                                        Allow      Reject
+
+                    
+           * CSRF protection in Spring Security:
+                     - Spring Security has CSRF protection enabled by default for typical servlet applications.
+                    
+                        @Configuration
+                        @EnableWebSecurity
+                        public class SecurityConfig {
+
+                             @Bean
+                             SecurityFilterChain securityFilterChain(HttpSecurity http)
+                                   throws Exception {
+
+                                           http
+                                             .csrf(csrf -> csrf
+                                             .csrfTokenRepository(
+                                              CookieCsrfTokenRepository.withHttpOnlyFalse()
+                                                )
+                                             );
+
+                                    return http.build();
+                                 }
+                              }
+
+
+    ** CORS:- Cross-Origin Resource Sharing:-
+               CORS is a browser security mechanism that controls whether a web page from one origin is allowed 
+               to access resources from another origin.
+
+              What is Origin:-
+                    An origin consists of: Protocol + Host + Port
+                      For example:
+                              http://localhost:5173
+                                has: Protocol = http, Host = localhost, Port = 5173
+
+              
+<---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+   ** JWT :- Json Web Token
+           - JWT is a compact format for securely transmitting information between parties as a JSON object.
+           - In modern Spring Boot applications, JWT is commonly used for authentication and authorization, especially for REST APIs.
+
+        their are 3 sections of jwt 
+           1.header: header describe token type and signing algorithm.
+                     {
+                      "alg": "HS256",
+                      "typ": "JWT"
+                    }
+           2.payload: it contain info about user or token.
+                       {
+                         "sub": "ajay",
+                         "role": "USER",
+                         "iat": 1793000000,
+                         "exp": 1793003600
+                       }
+           3.signiture: it helps server to verify that the token has not been modify and was signed using expected key.
+                        if hacker change payload signature will no longer validate.
+
+       Work flow of JWT based Authentication:
+             1. first user request to login and sent user id and password
+             2. front create json object of user id and password 
+             3. reqeust reach to authetication controller 
+             4.backend then verifies the credentials. It may use AuthenticationManager, UserDetailsService, and PasswordEncoder.
+               The database stores a password hash, not the original password.
+
+             5. now if user and password is correct JWT service(Spring boot backend) genrate JWT token with issue date and expiry date.
+             6. token return to front end and sign is store in backend and 
+                fronend manage to store token as per frontend storege statergy such as in-memory or appropriately configured cookie. 
+             7.now when user sent second request with request front end send bearer token 
+             8.now request come to back end JWT authentication extract token and Checks the signature and expiration, plus other configured claims.
+             9. and then Sets the Authentication in the SecurityContext, then Checks whether the user can access this endpoint
+                and then Processes the request if access is permitted 
+       

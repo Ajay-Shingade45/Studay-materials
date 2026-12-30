@@ -1,0 +1,1474 @@
+
+
+/*---------------------- Java Programing ---------------------------------------------------------*>
+
+** what is java ?
+- Java is an object-oriented and platform-independent programming language that runs on the JVM. 
+  Java provides features such as encapsulation, inheritance, polymorphism, abstraction, exception handling, collections framework, multithreading, and garbage collection.
+
+** feature of java:-
+
+1. Plantform Independent:- 
+   -Java does not depend on a particular operating system
+   -Java is platform independent because of bytecode and the JVM. 
+   -When you compile Java code, the compiler does not directly generate Windows-specific or Linux-specific machine code.
+    Instead, it generates bytecode (.class).That same bytecode can run on different operating systems because each operating system has its own JVM:
+
+2. Portable: -
+   -Java code/application can be moved from one platform/environment to another with little or no change.
+   -Portable means that software can be moved from one platform/environment to another and continue to work with little or no modification.
+   -Java applications are portable because the same Java bytecode/application can be moved to another operating system and executed there using a compatible JVM.
+   
+- Platform independence: Focus on the ability of the same compiled Java bytecode to run on different operating systems through a compatible JVM.
+- Portability: Focus on the ability to move a Java program or application to another environment with little or no modification while preserving its intended behavior.
+Example you can use in an interview
+Suppose you develop a Java application on Windows and deploy it to a Linux server.
+- If you explain that the same compiled bytecode runs on Linux using a compatible JVM, you are explaining platform independence.
+- If you explain that the application can be transferred to Linux and continue working as intended without changing its code, you are explaining portability.
+
+interview ready answer:
+    -Platform independence means Java bytecode can run on different operating systems using a compatible JVM. 
+     Portability means a Java application can be moved between environments with little or no modification while maintaining its intended behavior. 
+     Platform independence is one of the main factors that makes Java portable.
+
+3. secure: 
+   -Java platform provides several built-in mechanisms that reduce common security risks.
+   -"Java is considered secure because the Java platform provides several built-in security mechanisms, such as bytecode verification,
+     strong type checking, runtime checks, automatic memory management, and the absence of direct pointer manipulation.
+     These mechanisms help prevent or reduce several common security vulnerabilities. 
+     However, other languages can also be secure; security depends on both the language/platform and how the application is developed."
+   
+   Why is Java considered secure?
+   - There are several reasons:
+
+     1. No direct pointer manipulation
+       -Languages such as C/C++ allow direct pointer operations:
+       -Incorrect pointer usage can lead to problems such as memory corruption, buffer overflows, or accessing invalid memory.
+       -Java does not expose traditional pointers to the programmer.
+       -Instead, Java uses references:
+             Student student = new Student();
+        This reduces a class of memory-access vulnerabilities.
+     
+     2. JVM performs bytecode verification
+        -Before executing Java bytecode, the JVM performs checks to make sure the bytecode follows Java's rules.
+
+                Conceptually:
+
+                         Java Source
+                             ↓
+                         Compiler
+                             ↓
+                         Bytecode
+                             ↓
+                   Bytecode Verification
+                             ↓
+                            JVM
+                             ↓
+                         Execution
+
+         - This helps prevent malformed or invalid bytecode from being executed.
+
+      3. Automatic memory management
+        -Java has garbage collection.
+        -You don't manually free memory using something like:
+                 free(pointer);
+        -This reduces certain types of programming errors such as use-after-free and some memory-management bugs.
+
+      4. Strong type checking
+         -Java is strongly typed.
+              For example:
+                 int age = 25;
+
+         -You cannot simply treat age as an unrelated type without appropriate conversion.
+         -The compiler and JVM perform various type checks.
+
+      5. Runtime checks:-
+        -The JVM performs checks during execution, such as array bounds checking.
+
+            For example:
+               int[] numbers = {10, 20, 30};
+                    System.out.println(numbers[5]);
+
+             -Java throws an exception instead of allowing arbitrary memory access.
+
+
+4. Robust: -
+   -it is strong and reliable, with mechanisms that help prevent and handle errors.
+   Why is Java considered robust?
+
+     There are several important reasons.
+       1. Automatic garbage collection
+       2. Exception handling
+       3. Strong type checking
+          - Java checks types at compile time and runtime.
+              For example:
+                      int age = 25;
+
+              You cannot directly assign an unrelated type:
+                      age = "Ajay";  // compile-time error
+
+       4. Runtime checks
+          -The JVM performs various checks while the program is running.
+              For example:
+                       int[] numbers = {10, 20, 30};
+                       System.out.println(numbers[10]);
+
+               Java detects that the index is invalid and throws:
+                      ArrayIndexOutOfBoundsException
+               rather than allowing arbitrary memory access.
+
+5. Architecture-Neutral:- 
+   Architecture neutral means Java bytecode is not designed for a specific computer processor architecture.
+
+       For example, computers can use different CPU architectures:
+                     x86, x64, ARM, etc.
+       Java does not compile your .java source code directly into machine instructions specifically for one CPU architecture.
+
+                     Instead:
+                           Java Source Code
+                                   ↓
+                                 javac
+                                   ↓
+                         Java Bytecode (.class)
+                                   ↓
+                                  JVM
+                                   ↓
+                        Machine Code for that CPU
+
+         The bytecode is architecture neutral, and the JVM on each machine converts/executes it according to that machine's architecture.
+
+                  Example
+                     Suppose you compile:    
+                          public class Test {
+                               public static void main(String[] args) {
+                                                System.out.println("Hello");
+                                                    }
+                                            }
+
+                           The compiler produces: Test.class
+                           You can take that bytecode to:
+                                   x86 computer  → x86 JVM → executes bytecode
+                                   ARM computer  → ARM JVM → executes bytecode
+                           You don't need to create a separate Java source code version for x86 and ARM.
+
+                    2. Data-type: is same over all processor, it solve protaility problem
+
+
+6. Distributed:-
+   -What does "Java is Distributed" mean?
+   -When we say Java is distributed, it means Java provides features that make it easier
+    to build applications where different parts of the application run on different computers connected through a network.
+
+    In simple words:
+           Distributed = different computers work together over a network to perform a task.
+               Simple example
+                   Imagine an online shopping application:
+
+                            Internet
+                              │
+                    ┌─────────┴─────────┐
+                    ↓                   ↓
+              Application Server    Database Server
+               (Computer 1)          (Computer 2)
+                    │                   │
+                    └─────────Network───┘
+
+              The user sends a request to the application server:
+                            User
+                             ↓
+                   Java/Spring Boot Server
+                             ↓
+                     Database Server
+                             ↓
+                        Response
+                             ↓
+                           User
+
+              -The application and database are running on different machines, but they communicate over the network.
+              -Java has features and APIs for network communication, such as:
+                  Sockets, RMI (Remote Method Invocation), Networking APIs
+               Distributed frameworks built around Java That's why Java is considered suitable for distributed applications.
+
+
+** Internal program flow :
+
+     Let's take this simple program:
+            class Hello {
+                  public static void main(String[] args) {
+                      int a = 10;  int b = 20; int c = a + b;
+                        System.out.println(c);
+                         }
+                      }
+
+             1. You write Java source code
+                       You create: Hello.java
+                This is Java source code. The JVM cannot directly understand this .java code.
+
+             2. Compilation happens
+                       You run: javac Hello.java
+                The Java compiler (javac) reads your source code and checks things such as:
+                       syntax, data types, variables, method calls, Java language rules
+                If everything is correct, it generates:
+                           Hello.class
+                The .class file contains bytecode.
+                     Important
+                             Java does not compile directly into Windows machine code or Linux machine code.
+
+                        It compiles:
+                                  Java Source Code
+                                        ↓
+                                     javac
+                                        ↓
+                                    Bytecode
+                                        ↓
+                                   Hello.class
+
+                3. What is bytecode?
+                        Bytecode is an intermediate instruction format designed to be executed by the JVM.
+                        For example, conceptually your:
+                                       int c = a + b;
+                                 gets converted into JVM instructions similar to:
+                                        iload, iload, iadd, istore
+
+                                  You don't normally write these instructions yourself.
+                                  The important point for an interview is:
+                                         Bytecode is the intermediate code generated by the Java compiler, and it is executed by the JVM 
+
+                 4. You run the program
+                               You execute: java Hello
+                               Now the JVM starts.
+                               The JVM loads:
+                               Hello.class
+                               and begins executing it.
+
+                     The overall flow is:
+                               Java Program
+                                    │
+                                    ▼
+                                Hello.java
+                                    │
+                                  javac
+                                    │
+                                    ▼
+                               Hello.class
+                                 Bytecode
+                                    │
+                                    ▼
+                                   JVM
+                                    │
+                         ┌──────────┴──────────┐
+                         │                     │
+                    Class Loader          Runtime Memory
+                         │                     │
+                         └──────────┬──────────┘
+                                    ▼
+                            Bytecode Execution
+                                    │
+                                    ▼
+                                  Output
+                                   30
+                    
+                  5. What happens inside the JVM?
+                     - This is where interviewers may go deeper.
+                       The JVM has several important components.
+                          A. Class Loader
+                             First, the Class Loader loads the required .class files into JVM memory.
+                               For example:
+                                       Hello.class
+                                            ↓
+                                       Class Loader
+                                            ↓
+                                           JVM
+
+                            The Class Loader is responsible for loading classes when they are needed.
+
+                   6. JVM Runtime Memory
+                      -Once the class is loaded, JVM creates/manages different memory areas.
+                      -The important ones for a beginner interview are:
+                            Heap: Objects are generally stored in the heap.
+                               Example:
+                                   Student s = new Student();
+                        The Student object is created in heap memory.
+
+                             Stack: Each thread has its own stack.
+                                   When: main() runs, a stack frame is created for main().
+                                   Local variables such as:
+                                      int a = 10;, int b = 20;
+                             are associated with the current stack frame.
+                             Conceptually:
+                                     Stack
+                               ┌─────────────────────┐
+                               │ main()              │
+                               │ a = 10              │
+                               │ b = 20              │
+                               │ c = 30              │
+                               └─────────────────────┘
+                            Method Area :-
+                            -Information about loaded classes, methods, and related class-level information is maintained in JVM-managed class metadata areas.
+                            -In modern HotSpot JVMs, this is associated with Metaspace.
+
+                             For an interview, you can say:
+                               -"The JVM maintains class metadata and method-related information in the class metadata area, implemented as Metaspace in HotSpot."
+
+                   7. Bytecode verification
+                          -Before execution, the JVM also performs bytecode verification.
+                          -It checks whether the bytecode follows JVM rules and helps prevent invalid or unsafe operations.
+                          -This is one reason Java has historically emphasized a controlled execution environment.
+
+                   8. How does JVM execute bytecode?
+                          -This is an important interview question.
+                          -The JVM has an execution engine.
+                          -It can execute bytecode using mechanisms including:
+
+                               Interpreter
+                                   The interpreter executes bytecode instructions.   
+                                        Conceptually:
+
+                                                 Bytecode
+                                                     ↓
+                                                Interpreter
+                                                     ↓
+                                           Machine instructions
+                                                     ↓
+                                                    CPU
+
+                                But interpreting every instruction repeatedly can be slower.
+
+                    9. JIT Compiler :
+                           -This is where Java becomes interesting.
+                           -JVM uses a JIT (Just-In-Time) compiler.
+                           -If the JVM detects that some code is executed frequently, 
+                           -it can compile that bytecode into native machine code optimized for the current machine.
+
+                         For example:
+                              for (int i = 0; i < 1000000; i++) {
+                                  sum += i;
+                                   }
+
+                           -If this code becomes "hot", the JVM can optimize/compile it using JIT.
+                                         Conceptually:
+
+                                         Bytecode
+                                            │
+                                            ├── Interpreter → execute
+                                            │
+                                            └── JIT Compiler
+                                                       ↓
+                                              Native Machine Code
+                                                         ↓
+                                                        CPU
+
+                            That's one of the reasons Java applications can achieve good runtime performance.
+
+                      10. Garbage Collector
+                                Suppose you create objects:
+                                    Student s1 = new Student();
+                                    Student s2 = new Student();
+
+                           Later, if an object is no longer reachable, it may become eligible for garbage collection.
+                           The JVM's Garbage Collector (GC) automatically manages/reclaims memory occupied by eligible objects.
+
+<---------------------------------------------------------------------------------------------------------------------------------------------------------------------
+  ** Memory managment in java **
+     - Memory managment is process of allocating, releasing, using memory while appliction run.
+     - Whenever you execute a Java program, it needs memory to store things such as:
+          -Objects created using new.
+          -Instance variables and object data.
+          -Local variables and method execution information.
+          -Class-related information.
+          -Temporary results used during calculations.
+     - The JVM (Java Virtual Machine) manages most of this memory for you.
+
+     - The important point is that Java automatically manages object memory, 
+       but developers still need to understand how memory is used and avoid retaining objects unnecessarily.
+
+    * How memory works:
+       - 
+        1.JVM Runtime Memory
+            -Memory used while Java code executes
+
+        2.Heap
+            -it store object and array.
+
+        3.Java Stacks
+           The Java stack stores method execution information. Each thread has its own Java stack, and each method call creates a stack frame.
+                A stack frame generally contains:
+                - Local variables and parameters.
+                - Intermediate calculation results.
+                - Information needed to return from a method.
+                - Bookkeeping used by the JVM.
+             
+               Consider this example:
+                        public class Main {
+                               public static void main(String[] args) {
+                                            int a = 10;
+                                            int b = 20;
+           
+                                            int result = add(a, b);
+
+                                            System.out.println(result);
+                                         }
+
+                              static int add(int x, int y) {
+                                            int sum = x + y;
+                                            return sum;
+                                        }
+                           }
+                 
+                  now if we create object Student s=new Student();
+                  here s is not object it self it refference veriable which store refference of student object.
+                  now s which contain refference store in stack memory and object it self store in heep memory.
+
+        4.Method Area
+               - The JVM specification defines the method area as a shared runtime area that stores class-related structures, such as:
+                     - Runtime constant pools.
+                     - Method and constructor information.
+                     - Field information.
+                     - Method bytecode and other class-related metadata.
+               - It is a logical JVM memory area, not a requirement that every JVM implement it using one particular physical memory layout.
+           * String Pool
+                    Java maintains a pool of interned strings to allow identical string literals to share a canonical string instance.
+                      Example:
+                            public class Main {
+                                    public static void main(String[] args) {
+                                          String s1 = "Java";
+                                          String s2 = "Java";
+
+                                          System.out.println(s1 == s2);
+                                  }
+                             }
+                        OutPut: True
+
+                        Both variables refer to the same interned string object.
+                              Now compare:
+                                   String s1 = new String("Java");
+                                   String s2 = new String("Java");
+                                   System.out.println(s1 == s2);
+
+                                   Output:false
+
+                       - The two new String(...) expressions create distinct String objects. They can contain equal text without being the same object.
+                         Use .equals() when you want to compare string contents:
+                         System.out.println(s1.equals(s2));
+
+                         Output:true
+                - The String Pool is associated with the heap in modern Java implementations. It is not a separate memory region equivalent to the stack or Metaspace.
+       
+      *Garbage Collection:- 
+          it is the JVM's automatic mechanism for destroy objects that are no longer reachable.
+
+        - A simplified explanation is that the JVM begins with GC roots and follows references to find reachable objects.
+            Common sources of GC roots include:
+               - References held by active Java thread stacks.
+               - References from active threads and certain JVM-managed structures.
+               - References held by class-related runtime state.
+               - References maintained by the JVM for execution and native operations.
+
+       - An object reachable from a GC root through a chain of references is considered live for that collection's reachability analysis.
+         An object that cannot be reached from any relevant GC root can generally be reclaimed.
+                  Example:
+                       Student s1 = new Student();
+                       Student s2 = new Student();
+                       s1 = null;
+
+               - Here, the first object may be garbage if no other reference reaches it. The second object's status depends on whether it remains reachable through another reference.
+                 Can two objects reference each other and still be garbage?
+                   Yes. Java does not use simple reference counting as its sole garbage-collection strategy.
+                                class Node {
+                                       Node next;
+                                  }
+
+                                Node a = new Node();
+                                Node b = new Node();
+
+                                a.next = b;
+                                b.next = a;
+
+                                a = null;
+                                b = null;
+
+               - If there are no other references to these objects, both can be collected, even though they refer to each other.
+                 This is important: objects referring to one another do not necessarily stay alive. Reachability from GC roots is what matters.
+
+            * Types of garbage collectors in Java
+                 - Different collectors have different goals, such as maximizing throughput, reducing pauses, or supporting large heaps.
+                          Garbage collector	Main idea
+                          1.Serial GC	        -Uses a single GC thread for collection work; suited to some small applications.
+                          2.Parallel GC	        -Uses multiple threads for GC work; prioritizes throughput.
+                          3.G1 GC	        -Divides the heap into regions and aims for balanced throughput and pause-time goals.
+                          4.ZGC	                -Designed for very low pause times, including for large heaps.
+                          5.Shenandoah GC	-Designed to reduce pause times by doing substantial GC work concurrently.
+
+             - Availability and defaults depend on the Java version, JVM implementation, and configuration. G1 is the default collector in many standard HotSpot server configurations, but you should verify the environment you're using.
+               How does generational garbage collection work?
+                   Many collectors use the observation that many objects die young.
+                            For example:
+                                  public void processRequest() {
+                                          Student s = new Student();
+                                          String message = "Request processed";
+                                     }
+
+              .
+        5.PC Register
+            -Current instruction position
+             One per thread
+
+        6.Native Method Stacks
+             -Execution support for native methods.
+
+<---------------------------------------------------------------------------------------------------------------------------------------------------------------------
+      Data type: 
+<---------------------------------------------------------------------------------------------------------------------------------------------------------------------
+** Veriables in java:  **
+   - variable is a named memory location used to store data.
+       eg: int age=23;
+     declearation: declaration means declaring veriable
+                    int age;
+     initialization means assigning value to veriables
+                  age=23;
+
+   reffreans veriable:
+      -their are primative and non primative veriable all primative type store primative value. rest is reffreance type
+         eg:
+            int a=23;
+            int b=a;
+         their are two veriable a and b and belong to two diffrent value 23 and 23
+       - reffrence type eg:
+            String name ="ajay";
+            String name1 =name;
+          their are two variable name and name two point to one value "ajay"   
+
+     /**IMP  - now when you store String a="Ajay"; String b="Ajay"; or String c="ajay"; now their are all string object pointing different values.
+         because string pool is case sentive. so that now when you do a==b or a.equals(b)  is return false.                
+       - String Pool reuses the same object only when the String literal has the same exact sequence of characters.
+       - String Pool is case-sensitive means "Ajay" and "ajay" two different object.
+     **/
+      
+     
+     ** IMP  what is == and Equals():-
+             == :- compares primitive values when operands are primitives, and compares references (object identity) when operands are reference types.
+                  It does NOT compare String content.
+
+             equals(): these compare content these also case-sensitive but if content same refference different it give true
+                       eg: String a=new String("Ajay"); String b=new String("Ajay"); these case a==b is false but a.equals(b); true
+                           String a=new String("ajay"); String b=new String("AJAY"); these case both a==b and a.equals(b): is false // case-sensitive and refference is defference
+                           String a=new String("ajay"); String b=a; these case refference and content is same so both are true 
+
+     What is Stack:
+              -Think of the Stack as the memory area associated with method execution.
+              -stack Local primitive variables, References to objects, Method call information / stack frames
+                  eg: it store int a=12; String name=refference object, method call 
+
+     What is Heap :-
+                - The Heap is where Java objects and arrays are created.
+                  eg: Student{ int id =1; String name="Ajay";}
+                      Student s=new Student(1, Ajay);
+
+                    Stack      heap 
+                      s          Student object
+                                        { int id= 1; name ="Ajay"; }          
+
+< ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+ ** Data type :- data type are type of data store in veriable. 
+             Their are two type of datay type :
+                   1. Primitive data type: byte(8 bits), short(16 bits), int(32 bits), long(64 bits), float(32 bits), double(64 bits), char(16 bits), boolean
+                                           these directly store is in stack memory.
+                   2. Non-Primitive      : String, Class, Array, interfaces, Enum, Objects, 
+                                           They Store refference of object in Stack Store value in string pool.
+
+            Difference between Primitiv and Non-primitive:
+            1. primitive store Actual value     && Non-primitive store refference of object. 
+            2. size is fixed                    && Depends on the referenced object
+
+     ** IMP ** -their are two concept to remember * strongly typed (Staticaly typed) and weakly type (Dynamicaly typed). 
+                java is Strongly type because in java need to define data type of at compile time.
+
+    ** IMP ** Why java declear daty a type at compile time and run time both why not like run time only liks js.
+             Ans:-  Their are some reason 
+                    1. Better compiler optimization : Because Java knows types at compile time, the compiler knows that a, b, and c are integers and 
+                                                      can generate appropriate bytecode.
+                                                      This can make type operations more predictable and easier for the JVM to optimize.
+                    2. Catch errors before the program runs : 
+                           eg: int salary = "50000";
+                              Compiler catches the error immediately.
+                              With a large application, this is extremely useful because many type-related mistakes can be detected before deployment.
+
+     ** Computer working in details: 
+      - A computer ultimatly work with 0 and 1 we call each 0 and 1 a bit means 1 is one bit and 0 is another bit.
+        bit - it is smallest unit of information. 
+        
+        what is 
+        
+              
+<---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+   ** Operator in Java: 
+                 - operator is symbolles that tell java to perform some operations on two or more value (operands).
+                 - types of operator in java: Arthimatice, Unary, Assignment, Relational/Comparission, Logical, Bitwise, Shift, Ternary, instance of, 
+                 - Other concept to remember is operator precedence, associativity, short-circuit evaluation, type promotion, integer overflow.
+
+        1. Arthimatic Operators: +, -, /, *, %,  
+
+        2. Unary :
+              - Unary means the operator works with one operand.
+                + (int a=+b), - , ++, --, !, ~ 
+
+               1. ! :- reverse boolean value 
+                      eg :
+                            boolean isJavaEssay = true;
+                                !isJavaEssay is now become false.
+
+               2. ~ bitwise Compliment: it perform bitwise compliment  flip very bit.
+                                        eg: int a=5;
+                                             system.out.print(~a);   out put is -6 because binary conversion of int 5 is 00000000 00000000 00000000 00000101
+                                                                                                    now flip became      11111111 11111111 11111111 11111010 = -6
+
+        3. Assignment Operator: An assignment operator is used to put a value into a variable.
+                                =, +=, -=, *=, /= %, &=, ^=, <<=, >>= <<<= 
+        
+
+        4. 
+
+
+
+<-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+  ** Type Casting **
+         It is technique used to convert one data type into another
+         Two type of type casting 
+             1. Widening type casting: 
+                     - Converting Small data type into larger one.
+                     - byte>short>char>int>long>float>double
+
+                    ex:- 
+                         Int n=100;
+                         double d=n;    it is automaticaticaly convert int into double now d = 100.0
+
+            2. Narrowing type casting: 
+                      - converting large size datatype into smaller one 
+                      - java can not automaticaly convert it because smaller one easyly feat into larger but larger can't, can cause data loss.
+                    
+                    ex:- double d=100.00;
+                         int n= (int) d;
+
+      Converting Refference type: we can convert two releated object type (they must be inheritance between )
+            1. Upcasting: Converting child to parent.
+                           Dog d=new Dog();
+                           Animan a=d;
+
+            2.Downcasting: Converting parent into chaild:
+                            Animal a=new Dog();
+                            Dog d=(Dog) a;
+                         
+                          
+ <--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------      
+  ** OOPs in Java **
+     - it methodology folow by programing language which to flow follow by programing language to become object orianted programing language.
+
+      Class:- it blue print for object which contain veriable function, name, contructor
+      Object: An object is an instance of a class. which has data (state) and actions it can perform (behavior).
+              - way to create object in java 
+                  -mainly object created using new keyword but other way are Deserialization, clon, dependency injection.
+              eg.:
+                      Student s1=new Student();
+                         new key word initialize object, allocate memory to object, invoke constructor.
+
+      Method in Java: method is reuseble block of code.
+                      type of method 
+                          1.inbuild method 
+                          2.user deffine method
+
+      Constructor: - is a special method used to initialize objects when a class is created.
+                   - block of codes like the method. It is called when an instance of the class is created. 
+                     At the time of calling constructor, memory for the object is allocated in the memory. It is a special type of method which is used to initialize the object.
+                  - Rules for Creating Java Constructor:
+                       1. Name of constructor should be same with class name.
+                       2. A constructor must have no explicit return type.
+                       3. A Java constructor cannot be abstract, static, final, or synchronized
+                    type of constructor:
+                       1. Default Constructor (No-arg Constructor):
+                       2. Paramiterised constructor.
+
+       OOP's concept:
+            Inheritnace: chaild class can access properties of it parents class.
+                       Type of Inheritance:
+                              1. Single Inheritance: In these type one class inherite other.
+                              2. Multi-level: in these their there is chain on inherting classes created.
+                              3. multiple:  one class inherite two parent class. one parent and two child.
+                              4. hybrid: Hybrid inheritance combines two or more types of inheritance using interfaces to avoid multiple inheritance issues.
+                              5.heirarchical: when one parent inherited my multiple child.                          
+
+                       * IMP: Multiple inheritance not supperted by class because ambiguty and confusion created 
+                              ie. if two parent contain same method compiler may confuse which one to inherit
+                              but it supported using interface because interfaces mainly define contracts, and a class can implement multiple interfaces. 
+                              If two interfaces have conflicting default methods, the implementing class must resolve the conflict by overriding the method. 
+                              This helps Java manage ambiguity.
+                            - their is 4 type of method which has method body in interface default static, private and private statice.
+
+                             Diamond problem: The Diamond Problem occurs in multiple inheritance when a child class inherits the same method from two different parent classes, 
+                          
+             Aggregation: - Aggregation is a relationship between two classes where one class has a reference to another class, but both objects can exist independently.
+                          - Aggregation is one of the relationships in Object-Oriented Programming (OOP). It is commonly described as a weak “has-a” relationship.
+                            eg. 
+                                class Teacher {
+                                             String name;
+
+                                             Teacher(String name) {
+                                                       this.name = name;
+                                                  }
+                                 }
+
+                                class Department {
+                                         String departmentName;
+                                         Teacher teacher;
+
+                                         Department(String departmentName, Teacher teacher) {
+                                                       this.departmentName = departmentName;
+                                                       this.teacher = teacher;
+                                             }
+
+                                         void display() {
+                                                       System.out.println(departmentName);
+                                                       System.out.println(teacher.name);
+                                            }
+                                 }
+                                 
+                                 public class Main {
+                                          public static void main(String[] args) {
+
+                                                       Teacher t1 = new Teacher("Rahul");
+                                                       Department d1 = new Department("Computer Science", t1);
+
+                                                       d1.display();
+                                           }
+                                 }
+                                 
+             Polymorphism: means one function perform by different way eg. addition
+                           Type of polymorphism:
+                                Compile time polymorphism: polymorphism that resolve at complie time eg. overloading
+                                Run-time : polymorphism resolve at run-time eg. overriding.
+
+                           overloading: one class contain two method have same name 
+                                        -their are 3 way to perform overloading 
+                                                 Way	                                        Example
+                                           Different number of parameters	add(int, int) and add(int, int, int)
+                                           Different parameter data types	show(int) and show(String)
+                                           Different order of parameter types	display(int, String) and display(String, int) 
+
+                           overriding: Method overriding means a child class provides its own implementation of a method that it inherits from its parent class.
+                                       Rule	                   Explanation
+                                       Inheritance required	The child class must inherit the method.
+                                       Same method name	        The overriding method must have the same name.
+                                       Same parameters	        The parameter list must match.
+                                       Return type	        Must be the same or a compatible covariant return type.
+                                       Access modifier	        Cannot reduce the visibility of the inherited method.
+                                       @Override	        Recommended because the compiler checks whether you really override a method.
+                                       final method	        Cannot be overridden.
+                                       static method	        Is hidden, not overridden.
+                                       private method	        Is not inherited and cannot be overridden.
+                                       Constructors	        Cannot be overridden.
+                            
+                           Static Binding: Static binding means the method call is resolved at compile time.
+                                           Java determines which method to call using information available to the compiler.
+                           Dynamic Binding: Dynamic binding means the overridden instance method is selected at runtime based on the actual object's type.
+
+                           Covariant return type in java: it allow you to override method by changing data-type means we can use more specifice data-type.
+                                                           but in one condition child class method's return type should be sub type of parent method return type 
+                                                              eg.
+                                                                  class Animal {
+                                                                           Animal getObject() {
+                                                                                   return new Animal();
+                                                                                  }
+                                                                              }
+
+                                                                   class Dog extends Animal {
+
+                                                                           @Override
+                                                                           Dog getObject() {
+                                                                                   return new Dog();
+                                                                                  }
+                                                                              }
+                             1. this : this keyword reffer to current object of class.
+                             2. super: super refers to the parent-class part of the current object.
+                                       It is useful when a child class needs to access a parent class's constructor, method, or field.
+                                          eg.
+                                           *calling parent method in child class.
+                                             class Animal {
+                                                     void sound() {
+                                                           System.out.println("Animal sound");
+                                                        }
+                                                   }
+
+                                             class Dog extends Animal {
+                                                      @Override
+                                                      void sound() {
+                                                           super.sound();
+                                                           System.out.println("Dog barks");
+                                                          }
+                                                   }
+                                              *calling parameter constructor of of parent class in chaild class.
+                                                 class Animal {
+                                                         Animal(String name) {
+                                                                System.out.println(name);
+                                                               }
+                                                         }
+
+                                                  class Dog extends Animal {
+                                                         Dog() {
+                                                               super("Dog");
+                                                               System.out.println("Dog constructor");
+                                                           }
+                                                    }
+                            3. static: means a member belongs to the class rather than to each individual object.
+
+               Abstraction: it means hiding implementation details and showing functanility to user.
+                            Java primarily provides two ways to achieve abstraction:
+                                  1. Abstract classes
+                                  2. Interfaces
+                           Abstraction using Abstract class:
+                                    - An abstract class is a class declared with the abstract keyword. It can contain both abstract methods and concrete methods.
+                                    - Abstract method: A method without a body.
+                                    - Concrete method: A method with a body and implementation.
+                                           Example:
+                                                   abstract class Payment {
+                 
+                                                           abstract void pay();
+
+                                                           void paymentSuccess() {
+                                                                      System.out.println("Payment successful");
+                                                            }
+                                                       }
+
+                           Abstraction using an interface: 
+                                        - An interface defines a contract that implementing classes must follow.
+                                        - Imagine your Aadat billing software supports different payment methods: cash, UPI, and bank transfer. Every payment method should support a pay() operation, but each can perform it differently.
+                                                 interface Payment {
+                                                             void pay();
+                                                    }
+
+
+                                          Implement the interface:
+                                                 class CashPayment implements Payment {
+
+                                                      @Override
+                                                      public void pay() {
+                                                             System.out.println("Payment made using cash");
+                                                       }
+                                                  }
+
+                                                 class UpiPayment implements Payment {
+
+                                                      @Override
+                                                      public void pay() {
+                                                            System.out.println("Payment made using UPI");
+                                                      }
+                                                 }
+
+
+                                           Now use it:
+                                               public class Main {
+                                                    public static void main(String[] args) {
+
+                                                          Payment p1 = new CashPayment();
+                                                          Payment p2 = new UpiPayment();
+
+                                                          p1.pay();
+                                                          p2.pay();
+                                                     }
+                                                }
+
+                                   Abstract class	                       Interface
+                                   1.Declared using abstract class	- Declared using interface
+                                   2.A class extends it using extends	- A class implements it using implements
+                                   3.Can have instance variables and    - Cannot have constructors; fields are implicitly public static final
+                                     constructors
+                                   4.Can contain abstract and concrete  - Can contain abstract methods, default methods, static methods, and private methods
+                                     methods
+                                   5.A class can extend only one class	- A class can implement multiple interfaces.
+
+             Encapsulation: - Encapsulation means bundling data and the methods that operate on that data inside a class, while controlling access to the data.
+                            - In simple words, encapsulation helps protect an object's internal state from being changed in an uncontrolled way.
+ 
+<--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+    ** Serialization and deserialization: 
+          1. Serialization : converting object into byte stream.
+                       eg. Suppose you have a Student object containing an ID, name, and marks.
+                                   Student s = new Student(101, "Ajay", 85);
+                           - The object contains data in memory. If you want to save its state into a file or send it somewhere, Java can serialize the object into bytes.    
+         
+             step 1: create class to serialize.
+                     import java.io.Serializable;
+
+                     class Student implements Serializable {
+
+                            private static final long serialVersionUID = 1L;
+
+                           int id;
+                           String name;
+                           double marks;
+
+                          Student(int id, String name, double marks) {
+                                   this.id = id;
+                                   this.name = name;
+                                   this.marks = marks;
+                             }
+                    }
+
+              step 2: serialize class .
+                      import java.io.*;
+
+                      public class StudentSerializationDemo {
+
+                                    public static void main(String[] args) throws IOException {
+
+                                          Student s = new Student(101, "Ajay", 85.5);
+
+                                          FileOutputStream fos = new FileOutputStream("student.ser");
+                                          ObjectOutputStream oos = new ObjectOutputStream(fos);
+
+                                          oos.writeObject(s);
+                                          oos.close();
+
+                                          System.out.println("Object serialized successfully");
+                                    }
+                          }
+
+             
+          2. Deserialization: converting serialized byte stream into object.
+                   their is only one step to deserialise class.
+                    step 1:
+                             import java.io.*;
+                             public class StudentDeserializationDemo {
+
+                                       public static void main(String[] args) throws IOException, ClassNotFoundException {
+
+                                                    FileInputStream fis = new FileInputStream("student.ser");
+                                                    ObjectInputStream ois = new ObjectInputStream(fis);
+
+                                                    Student s = (Student) ois.readObject();
+
+                                                    System.out.println(s.id);
+                                                    System.out.println(s.name);
+                                                    System.out.println(s.marks);
+
+                                                    ois.close();
+                                            }
+                                        }
+                            
+  
+            IMP* Marker Interface: it is interface which does not contain any veriable or method.
+                                    eg. Serializable interface, clonnable interface.
+                                   -puopose of such interface is that, java first check is these class implement it or not then decide what to do.
+                                   -the interface itself does not perform an operation. Java or your application checks whether a class implements that interface and then decides what to do.
+
+
+<--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+   ** Exception Handling:-
+              - Exception is problem(Error) occures during execution of program.
+              - An exception can occur for many different reasons
+                      - A user has entered an invalid data.
+                      - A file that needs to be opened cannot be found.
+                      - A network connection has been lost in the middle of communications or the JVM has run out of memory.
+                  
+              - Category of Exception are:-
+                  1. Checked Exception: A checked exception is checked by the compiler. 
+                                        IOException, SQLException, FileNotFoundException, ClassNotFoundException.
+
+                               1. IOException: When Input/Output Operations faild
+                               2. SQL Exception: When Database/jdbc releated operation failed
+                               3. ClassFoundException: When requested class cannot be found
+   
+                  2. Unchecked Exception: An unchecked exception is an exception that occurs at the time of execution.
+                                          - NullPointerException, ArithmeticException, ArrayIndexOutOfBoundsException, 
+                                            NumberFormatException, IllegalArgumentException, ClassCastException
+                       
+                       1. Arthamatice Exception: ArithmeticException occurs when an illegal arithmetic operation happens.
+                       2. NullPointerException:  When your trying to use an object through a reference that is null.
+                       3. ArrayIndexOutOFBound: You try to access an array position that doesn't exist.
+                       4. NumberFormateExceptions: This occurs when Java tries to convert a String into a number but 
+                                                   the String isn't a valid representation of that number.
+                       5. IllegalArgumentException: A method received an argument that is not valid.
+                       
+
+                  3. Error : it is serious problem related to the JVM or system that your application normally cannot reasonably recover from.
+                              OutOfMemoryError, StackOverflowError, NoClassDefFoundError
+   
+                            1. OutOfMemoryError: OutOfMemoryError occurs when the JVM cannot allocate enough memory for an operation.
+                            2. StackOverflowError: This usually happens because the call stack becomes exhausted. 
+                                                     Ex: infinite recursion.
+
+                  4. Runtime exception: it is subclass which contain exception checked by runtime.
+               
+                   
+                * Custom Exception:-
+                           - A custom exception is an exception created by the developer for application-specific situations. 
+
+                * Throw: it is used to throw expection explicitlly.
+                           ex:
+                                throw new RuntimeException("Something went wrong");
+
+                * Throws:
+                         - throws is used in a method declaration to tell the caller that the method may throw an exception
+                           ex:
+                             public void readFile() throws IOException {
+
+                                }
+
+                  - Difference bitween Throw and Throws.
+                             throw	                                throws
+                      Used to actually throw an exception	Declares exceptions
+                      Used inside method/block	                Used in method signature
+                      Throws one exception at a time	        Can declare multiple exceptions
+                      throw new Exception()	                method() throws Exception
+
+                * Final finally finalize block in java. 
+                   final	Keyword	Restrict modification/inheritance/overriding
+                   finally	Block	Code that should execute after try/catch
+                   finalize()	Method	Historically associated with GC cleanup; deprecated and should not be used
+
+                  1. Can Try block execute without catch? 
+                   Ans: Yes but try need catch block or either Finally block.
+                  2. What is the difference between an error and an exception?
+                   Ans: Error is Usually a serious problem, Generally caused by the JVM/system/environment.
+                        Exception Usually a problem that a program can handle, Usually caused by program logic, input, or external operations.
+         
+                  3. What is the difference between Throwable, Exception, and Error?
+                    Ans: - Throwable is the root class for anything that can be thrown by Java's exception mechanism.
+                         - we should not catch throwable because, that also catches serious Errors. 
+
+<----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+    ** Multi-threading:-
+           It means multiple thread can access single source of code simaltanously.
+
+         Thread:- it is a small unit of execution inside a program.             
+         Program: A program is a set of instructions.
+         Process: When a program is running, it becomes a process.
+
+      way to create Thread:-
+           1. Extending Thread class.
+                    class MyThread extends Thread {
+
+                                   @Override
+                                   public void run() {
+                                         System.out.println("Thread is running");
+                                        }
+                                   }
+ 
+                     public class Main {
+
+                                public static void main(String[] args) {
+
+                                      MyThread t = new MyThread();
+                                         t.start();
+                                        }
+                                  }
+
+           2. Implementing Runnable interface.
+           3. Implement Callable.
+
+      ** Thread life cycle: 
+                           1. New:
+                                  - here we create Tread is Created using 
+                                     Thread t = new Thread();  but here Thread is not started yet
+
+                           2. RUNNABLE:
+                                   - After t.start() thread become ready to run
+                                   - Java's RUNNABLE state includes threads that are actually running as well as threads ready to run.
+
+                           3. BLOCKED: 
+                                   - Java's RUNNABLE state includes threads that are actually running as well as threads ready to run.
+
+                           4. WAITING
+                                   - A thread can wait indefinitely for another thread's action.
+                                              thread.join();  or t.wait(); depending on the situation.
+
+                           5. TIMED_WAITING
+                                   - The thread waits for a specified amount of time.
+                                         Thread.sleep(2000);
+
+                           6. TERMINATED: 
+                                      - After execution complete thread will be distroy.
+
+              * Thread Safety:
+                            - Code is thread-safe when it behaves correctly under concurrent access according to its intended contract.
+                               way to achive thread safety
+                                    1. synchronized
+                                    2. Lock
+                                    3. Atomic classes
+                                    4. Concurrent collections
+                                    5. Immutability
+                                    6. Thread confinement
+
+              * Deadlock: Deadlock occurs when threads wait for each other forever.
+                      - How do you prevent deadlock?
+                            Common approaches:
+                                1. acquire locks in a consistent order
+                                2. avoid unnecessary nested locks
+                                3. use tryLock() with timeouts where appropriate
+                                4. keep critical sections small
+
+              * Livelock: Threads are active and repeatedly responding to each other, but no useful progress is made.
+                           - Difference between Deadlock and lovelock
+                             Deadlock → threads are stuck waiting
+                             Livelock → threads are active but make no progress
+              
+              * ExecutorService: In real Java applications, you usually shouldn't manually create a new thread for every task.
+                                 Instead, use an executor.
+                                       ExecutorService executor =Executors.newFixedThreadPool(5);
+    
+
+<-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+  ** Collection Framwork **
+     - Collection Freamwork is set of interfaces and classes. used manupulate and store group of object.
+     
+                    Iterable                                               
+                       |
+                  Collection
+             _________|_________
+            |         |         |
+          List        Set      Queue--Deque--Array Deque
+            |          |         |
+         ArrayList   HashSet  PriorityQueue
+         LinkedList  LinkedHashSet
+                      sorted set
+         Vector      TreeSet
+         Stack
+                 Map
+          ________|________
+         |        |        |
+      HashMap  LinkedHashMap TreeMap
+         |
+      Hashtable
+
+     1. List: List is an ordered collection.
+              - follow insertion orderd.
+              - Index based Access.
+              - allow duplicate element.
+              - allow multiple null element.
+      
+        ArrayList: ArrayList internally uses a resizable array.
+        Stack: Stack is a legacy class that follows LIFO. 
+
+    2. Set: Set is an interface store unique elements.
+            - not allow duplicate elements.
+              not follow insertion order but linkedhash set allow insertion order and TreeHash set allow sorted order
+              allow only one null values but TreeHash set not allow single null value
+
+    3. Queue: it follow First in first out .
+             PriorityQueue: - PriorityQueue does not behave like a normal FIFO queue.
+                            - It removes elements according to their priority/order.
+             Deque: - Double Ended Queue.
+                    - You can insert/remove from both ends.
+
+   4. Map: Map represents data in key-value pairs.
+            - Stores key-value pairs
+            - Keys must be unique.
+            - Values can be duplicated.
+            - HashMap and HashTable no garunty of insertion order, LinkedHashMap allow insertion order, TreeMap sorted by key
+
+   5. Comparable: Comparable is an interface in the java.lang package. It defines the natural or default sorting order of objects.
+                  it contain compareTo()   int compareTo(T obj);
+                        eg. 
+                            class Employee implements Comparable<Employee> {
+
+                                             int salary;
+                                             Employee(int salary) {
+                                                         this.salary = salary;
+                                                       }
+                                             @Override
+                                             public int compareTo(Employee e) {
+                                                         return Integer.compare(this.salary, e.salary);
+                                                       }
+                                        }
+
+   6. Comparator: Comparator is an interface in the java.util package. It defines a custom sorting order, usually separately from the class being sorted.
+                  it override compare()
+
+
+
+  1. Comparable provides a single sorting sequence. In other words,        - The Comparator provides multiple sorting sequences.
+     we can sort the collection on the basis of a single element             In other words, we can sort the collection on the basis of multiple elements such as
+     such as id, name, and price.                                            as id, name, and price etc.
+
+  2. Comparable affects the original class,                                - Comparator does not affect the original class,
+     i.e., the actual class is modified.                                     i.e., the actual class is not modified.
+
+  3. Comparable provides compareTo() method to sort elements.              - Comparator provides compare() method to sort elements.
+
+  4. Comparable is present in java.lang package.                           - A Comparator is present in the java.util package.
+
+  5. We can sort the list elements of Comparable                           - We can sort the list elements of Comparator 
+     type by Collections.sort(List) method.                                  type by Collections.sort(List, Comparator) method.
+
+  6. Comparable is used when the class is having                           - Comparator is used when we need customized sorting or different sorting sequences.
+     natural/default ordering.
+
+  7. Only one compareTo() method can be implemented,                       - Multiple Comparator classes or lambda expressions can be written
+     restricting flexibility.                                                to achieve different sorting strategies.
+
+  8. It is suitable for default sorting like String, Integer, etc.         - It is suitable when objects need to be sorted in different ways, 
+                                                                             like ascending/descending or by multiple fields.
+
+  9. Comparable is implemented by the class                                - Comparator is implemented in a separate class or passed
+     whose instances are to be sorted.                                       as an anonymous class/lambda to the sort method.
+
+ 10. Difficult to change ordering once implemented in class.               - Easy to switch sorting logic by passing a different Comparator
+
+
+<-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+  * java 8 feature:
+       1. Lambda expression: A lambda expression is a concise way to provide an implementation of a functional interface, 
+                             often allowing you to write behavior without creating a separate named class.
+                        eg. 
+                         with-out lambda 
+                         Runnable r = new Runnable() {
+                                  @Override
+                                  public void run() {
+                                        System.out.println("Hello Java");
+                                      }
+                               };
+
+                             r.run();
+
+                         with lambda 
+                               Runnable r = () -> System.out.println("Hello Java");
+                                       r.run();
+
+                       When do we use lambda expressions?
+                            - To implement functional interfaces with less code.
+                            - To pass behavior to methods.
+                            - To filter, sort, and process collections using Java 8 APIs.
+                            - To define event-handling or asynchronous tasks where the relevant API accepts a functional interface.
+
+      2. Functional Interface:- 
+                    A functional interface is an interface with exactly one abstract method. It can be implemented using a lambda expression or a method reference.
+                       eg. Comparator, Runnable,
+               Example:
+                      @FunctionalInterface
+                              interface Greeting {
+                                    void sayHello();
+                               }
+
+                        This interface has one abstract method: sayHello().
+                        Now implement it using a lambda:
+                             public class Main {
+                                 public static void main(String[] args) {
+
+                                      Greeting g = () -> System.out.println("Hello Ajay");
+
+                                      g.sayHello();
+                                   }
+                            }
+                              Output: Hello Ajay
+
+              - Why do we need a functional interface?
+                       - A lambda expression needs a target functional interface type so Java knows what parameters and return type the lambda must support.
+                           In this example:
+                                   Greeting g = () -> System.out.println("Hello Ajay");
+
+                                  - Greeting defines the contract.
+                                  - sayHello() is the single abstract method.
+                                 - The lambda supplies its implementation.
+                           @FunctionalInterface is an optional annotation that asks the compiler to verify that the interface satisfies the functional-interface rules.
+                                  Important rules
+                                      A functional interface can also contain:
+                                       - Any number of default methods.
+                                       - Any number of static methods.
+                                       - Methods corresponding to public methods of Object, without violating the functional-interface rule.
+                   - It must still have exactly one abstract method after accounting for inherited methods.
+
+       3. Stream API: 
+               -The Stream API is a Java feature used to process a sequence of data from a source, such as a collection, using operations like filtering, mapping, sorting, and collecting. 
+               Example: 
+                      suppose you have class
+                       List<Integer> bills = Arrays.asList(5000, 15000, 8000, 20000, 12000);
+
+                       - Your requirement is to find bills greater than ₹10,000.
+                            1. Without Stream API:
+                                    List<Integer> result = new ArrayList<>();
+
+                                    for (Integer bill : bills) {
+                                           if (bill > 10000) {
+                                                      result.add(bill);
+                                           }
+                                     }
+                                  System.out.println(result);
+
+                            2. With Stream API:
+                               List<Integer> result = bills.stream()
+                                                      .filter(bill -> bill > 10000)
+                                                      .collect(Collectors.toList());
+
+                               System.out.println(result); 
+
+                     * Important Stream API operations
+                         -There are two main types of operations.
+                           A. Intermediate operations
+                                -These transform or filter a stream and return another stream.
+                                Operation	Purpose	                      Example
+                                 1.filter()	Keeps matching elements	         n -> n > 10
+                                 2.map()	Transforms each element	         n -> n * 2
+                                 3.sorted()	Sorts elements	.sorted()
+                                 4.distinct()	Removes duplicate values	.distinct()
+                                 5.limit()	Keeps at most the first N elements	.limit(5)
+                                 6.skip()	Skips the first N elements	.skip(2)
+                                 7.flatMap()	Flattens nested streams or collections	Convert lists of lists into one stream
+
+                           B. Terminal operations
+                                -These produce a result or side effect and finish the stream pipeline.
+                                  Operation	   Purpose
+                                   1.collect()	    -Accumulates elements into a collection or another result
+                                   2.forEach()	    -Performs an action on each element
+                                   3.count()	    -Counts elements
+                                   4.reduce()	    -Combines elements into one result
+                                   5.findFirst()    -Returns the first element, if present
+                                   6.anyMatch()	    -Checks whether any element matches a condition
+                                   7.max() / min()  -Finds the maximum or minimum     
+              
+         4. Optional Class: Optional<T> is a container object that may contain a non-null value or be empty. 
+                             It helps developers express that a value might be missing and handle that situation explicitly.
+                           
+                         Problem it help to solve. 
+                           - Suppose you search for a student in a database, but no student matches the requested ID.
+                                  Student student = findStudentById(101);
+                                  System.out.println(student.getName());
+                           - If findStudentById() returns null, this code can throw a NullPointerException.
+                             Using Optional can make the possibility of a missing result explicit.
+
+<---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+    ** JDBC**
+        - java database connectivity used to connect java application with database and perform opration such as searching sorting deletion.
+
+       Driver: used to connect application to database.
+                 1. JDBC-ODBC Driver: convert jdbc call into odbc function call and sent to database.
+                 2. network protocol driver: use middleware which convert jdbc call directly or indirectly to vendor specific database protocol, it is fully writen in java.
+                 3. thin dirver: directly convert jdbc call into vernder specific database protocol, fully written in java.
+
+       5 step of jdbc:
+           1. Register Driver: Class.forName("com.mysql.jdbc.Driver");   
+           2. create connection object: Connection con=DriverManager.getConnection( "jdbc:mysql://localhost:3306/sonoo","root","root");  
+           3. create sql query:  Statement st = con.createStatement();
+           4. execute query:  ResultSet rs=stmt.executeQuery("select * from emp");  
+           5. close connection: con.close(); 
+
+      Difference between Statement and PreparedStatement
+             Statement                                             PreparedStatement
+         1.SQL query is written directly as a complete string.	-SQL query is written using ? placeholders.
+         2.Values are usually added directly to the SQL string.	-Values are passed using methods like setInt() and setString().
+         3.SQL injection can occur if untrusted input           -Helps prevent SQL injection by binding parameter values separately.
+           is concatenated into the query.	
+         4.For different values, you generally construct 	-You can reuse the same statement by changing parameter values.
+           the SQL string again.
+         5.May be suitable for simple, fixed SQL queries.	-Preferred for queries involving user input.
+         6.Example:                                      	-Example: ps.setInt(1, 2); ps.executeQuery();
+            st.executeQuery("SELECT * FROM student WHERE id = 2");
+      
+
+       eg. using Statement:
+           
+import java.sql.Connection;
+import java.sql.DriverManager;
+import java.sql.Statement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+
+public class StatementExample {
+
+    public static void main(String[] args) {
+
+        String url = "jdbc:mysql://localhost:3306/college";
+        String username = "root";
+        String password = "your_password";
+
+        try {
+            Class.forName("com.mysql.cj.jdbc.Driver");
+
+            Connection con = DriverManager.getConnection( url, username, password );
+
+            Statement st = con.createStatement();
+
+            String sql = "SELECT * FROM student";
+            ResultSet rs = st.executeQuery(sql);
+
+            while (rs.next()) {
+                System.out.println( rs.getInt("id") + " " + rs.getString("name") + " " + rs.getInt("age") );
+            }
+
+            // Close resources
+            rs.close();
+            st.close();
+            con.close();
+
+        } catch (ClassNotFoundException |
+                 SQLException e) {
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+         using PreparedStatement
+          
+             import java.sql.Connection;
+             import java.sql.DriverManager;
+             import java.sql.PreparedStatement;
+             import java.sql.ResultSet;
+             import java.sql.SQLException;
+
+ public class PreparedStatementExample {
+
+    public static void main(String[] args) {
+
+        String url = "jdbc:mysql://localhost:3306/college";
+        String username = "root";
+        String password = "your_password";
+
+        try {
+            // Step 1: Load driver
+            Class.forName("com.mysql.cj.jdbc.Driver");
+
+            Connection con = DriverManager.getConnection( url, username, password );
+
+            String sql = "SELECT * FROM student WHERE id = ?";
+
+            PreparedStatement ps =con.prepareStatement(sql);
+
+            ps.setInt(1, 2);
+
+            ResultSet rs = ps.executeQuery();
+
+            while (rs.next()) {
+                System.out.println(
+                    rs.getInt("id") + " " + rs.getString("name") + " " + rs.getInt("age") );
+            }
+
+            // Close resources
+            rs.close();
+            ps.close();
+            con.close();
+
+        } catch (ClassNotFoundException |
+                 SQLException e) {
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+        * ResultSet: The ResultSet interface is used to store and process the result returned from a database query. 
+                     It helps in reading data row by row from the database.
+                     
+            Important method:
+                 public boolean next():   - Moves the cursor to the next row.
+                 public boolean previous(): - Moves the cursor to the previous row.
+                 public boolean first():  - Moves the cursor to the first row.
+                 public boolean last():  - Moves the cursor to the last row.
+                 public boolean absolute(int row): - Moves the cursor to the specified row number.
+                 public boolean relative(int row): - Moves the cursor relative to the current position.
+                 public int getInt(int columnIndex): - Returns data of the given column index as integer.
