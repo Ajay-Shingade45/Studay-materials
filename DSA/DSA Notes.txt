@@ -1,4 +1,68 @@
+  ** Analyse of Algorithems: 
+      - analysing of algorithms help us to find how much time and memory use by our program
+        if we have more solutions then by analysing alorithms of each solutions we can decide which solutions is optimal for our task.
+      
+  ** worst, average and best case analyse of algorithems:
+       suppose we are performing find element in array task 
+       - condition or case best case means simpaly minimum work done by code here 
+         to find first element is need minimum workdone so finding first element is our best case 
+       - worst maximum work done by or code means worst condition come in that 
+         to find last element where we need to travers all element these is worst case for code
+       - Average case is the amount of work an algorithm usually performs for different inputs. 
+         It tells us how much time the algorithm generally takes
 
+  ** Asymptotic Notation:
+        - it matahematical notaions used to represent oreder of growth of functions.
+          generaly they are three
+            1. Big O (O): Big O describes an upper bound on how much work an algorithm needs as input size grows.
+            2. Theta (Θ): Big Omega describes a lower bound on how much work an algorithm needs as input size grows.
+            3. omega (Ω): Big Theta describes a tight bound: the algorithm's work grows at the same rate, both upper and lower.
+
+  ** Time complexity and Space complexity:
+     1. Time complexity: 
+          - means how many number of operations perform by our algorithims when input size increase.
+            eg: suppose we perform task to print array element 
+                 int arr[]={23,34,45,65,67,78};
+                 for(int i=0; i<arr.length;i++){
+                   system.out.println(arr[i]);
+                  }
+                   here loop can go to every element in array print every element so number operations perform by our algorithms are number of element in array
+                   n is number of element.
+                   O(n) is time complexity of our code and algorithm we used to print all element of array.
+
+       * Time complexity type: 
+          1. O(1): Constant: 
+          2. O(log n): logarithmic: 
+                - O(log n) means that every time an operation happens, the input size is reduced by a certain factor, commonly half.
+                   eg. Binary search,
+
+          3. O(n): linear: 
+                - O(n) means that when the input size increases, the amount of work also increases proportionally.
+                  eg. linear search,
+
+          4. O(n log n):linearithmic: 
+                - O(n log n) means an algorithm performs approximately n operations at each of log n levels, or does n work combined across log n levels.
+                  eg. mergs sort, quick sort, heap sort, 
+          5. O(n²): Quadric: 
+                - O(n²) means the number of operations grows approximately as the square of the input size.
+                - eg. eg. two nested loops, buble sort, selection sort, insertions sort.
+          6. O(n³): cubic: 
+                - 
+          7. O(2ⁿ): Exponential: 
+                - O(2n) means an algorithm performs work proportional to 2 times the input size.
+                   eg. 
+          8. O(n!): Factorial:  
+                 - O(n!) means the number of operations or possibilities grows factorially as the input size increases.
+                   eg. - Generating all permutations of numbers.
+                       - Trying every possible ordering of tasks.
+                       - Brute-force solutions for the Travelling Salesman Problem.
+                       - Exploring every possible arrangement in certain backtracking problems.
+
+   2. Space complexity:
+         - space complexity measures how much memory an algorithm uses as the input size increases.
+             What is Auxiliary Space?
+             - Auxiliary space means the extra memory used by an algorithm, excluding the memory occupied by the input itself
+<-----------------------------------------------------------------------------------------------------------------------------------------------------------------------
  1. Linked List:- 
      - it is chain of nodes.
        node contain informations such as data and pointer to next node in chain.

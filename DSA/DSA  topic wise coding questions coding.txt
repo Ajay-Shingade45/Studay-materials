@@ -1,0 +1,237 @@
+   
+  first 35 to solve 
+1. Find largest element in array
+[ ] 2. Find second largest element
+[ ] 3. Reverse an array
+[ ] 4. Move zeros to the end
+[ ] 5. Find missing number
+[ ] 6. Remove duplicates from sorted array
+[ ] 7. Two Sum
+[ ] 8. Kadane's Algorithm
+[ ] 9. Rotate array by K positions
+[ ] 10. Merge two sorted arrays
+[ ] 11. Reverse a string
+[ ] 12. Check palindrome string
+[ ] 13. Check anagram
+[ ] 14. Find first non-repeating character
+[ ] 15. Find character frequency
+[ ] 16. Binary Search
+[ ] 17. First and last occurrence
+[ ] 18. Search in rotated sorted array
+[ ] 19. Bubble Sort
+[ ] 20. Merge Sort
+[ ] 21. Create a LinkedList
+[ ] 22. Reverse a LinkedList
+[ ] 23. Find middle node
+[ ] 24. Detect cycle in LinkedList
+[ ] 25. Merge two sorted LinkedLists
+[ ] 26. Implement Stack
+[ ] 27. Balanced Parentheses
+[ ] 28. Implement Queue
+[ ] 29. Create Binary Tree
+[ ] 30. Tree traversals
+[ ] 31. Find height of Binary Tree
+[ ] 32. Level Order Traversal
+[ ] 33. Fibonacci using DP
+[ ] 34. Climbing Stairs
+[ ] 35. Longest Increasing Subsequence  
+<-------------------------------------------------------------------------------------------------------------------------------------------------------
+
+ ** Array 
+    1	Find the largest element in an array	Easy
+    2	Find the second largest element	Easy
+    3	Find the smallest and second smallest elements	Easy
+    4	Reverse an array	Easy
+    5	Move all zeros to the end	Easy
+    6	Remove duplicates from a sorted array	Easy
+    7	Find the missing number from 1 to N	Easy
+    8	Find duplicate elements in an array	Easy
+    9	Find the frequency of each element	Easy
+    10	Find two numbers whose sum equals target (Two Sum)	Easy
+    11	Find maximum sum subarray (Kadane's Algorithm)	Medium
+    12	Find the majority element	Medium
+    13	Rotate an array by K positions	Medium
+    14	Merge two sorted arrays	Medium
+    15	Merge two sorted arrays without extra space	Hard
+    16	Find the longest consecutive sequence	Medium
+    17	Find the maximum product subarray	Medium
+    18	Find the longest subarray with a given sum	Medium
+    19	Find the subarray with the maximum sum of size K	Medium
+    20	Find the trapped rainwater	Hard
+Especially important: Second largest, Move Zeroes, Two Sum, Kadane's Algorithm, Merge Sorted Arrays.
+<-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+  ** String 
+1	Reverse a string	Easy
+2	Check whether a string is palindrome	Easy
+3	Count vowels and consonants	Easy
+4	Find duplicate characters	Easy
+5	Find frequency of each character	Easy
+6	Find the first non-repeating character	Easy
+7	Check whether two strings are anagrams	Easy
+8	Remove duplicate characters	Easy
+9	Reverse words in a sentence	Medium
+10	Find the longest word in a sentence	Easy
+11	Find the longest common prefix	Medium
+12	Check whether one string is a rotation of another	Medium
+13	Longest substring without repeating characters	Medium
+14	Longest palindromic substring	Medium
+15	Minimum insertions to make a string palindrome	Hard
+16	Implement string compression	Medium
+<-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+  ** Searching sorting
+1	Implement Linear Search	Easy
+2	Implement Binary Search	Easy
+3	Find first and last occurrence of an element	Medium
+4	Find the insertion position of an element	Medium
+5	Find square root using Binary Search	Medium
+6	Search in a rotated sorted array	Medium
+7	Find peak element	Medium
+8	Implement Bubble Sort	Easy
+9	Implement Selection Sort	Easy
+10	Implement Insertion Sort	Easy
+11	Implement Merge Sort	Medium
+12	Implement Quick Sort	Medium
+13	Find Kth largest element	Medium
+14	Sort an array containing 0, 1 and 2	Medium
+<-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+  ** Linked List
+1	Create a singly linked list	Easy
+2	Insert a node at the beginning	Easy
+3	Insert a node at the end	Easy
+4	Delete a node	Easy
+5	Find the size of a linked list	Easy
+6	Search an element in a linked list	Easy
+7	Print a linked list in reverse	Easy
+8	Reverse a linked list	Medium
+9	Find the middle node	Medium
+10	Detect a cycle in a linked list	Medium
+11	Find the starting point of a cycle	Medium
+12	Merge two sorted linked lists	Medium
+13	Remove duplicates from a linked list	Easy
+14	Find the Nth node from the end	Medium
+15	Check whether a linked list is palindrome	Medium
+16	Add two numbers represented by linked lists	Medium
+<--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+  ** hash Map & Hash Set
+1	Count frequency of array elements using HashMap	Easy
+2	Find duplicate elements using HashSet	Easy
+3	Find two numbers with a given sum	Easy
+4	Find the first non-repeating character	Easy
+5	Group anagrams	Medium
+6	Find the intersection of two arrays	Easy
+7	Find the union of two arrays	Easy
+8	Find the longest consecutive sequence	Medium
+9	Find subarray with sum K	Medium
+10	Find the top K frequent elements	Medium
+<-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+
+  ** Stack & Queue
+1	Implement Stack using an array	Easy
+2	Implement Queue using an array	Easy
+3	Implement Stack using LinkedList	Easy
+4	Check balanced parentheses	Easy
+5	Reverse a string using Stack	Easy
+6	Next Greater Element	Medium
+7	Implement Queue using two Stacks	Medium
+8	Implement Stack using two Queues	Medium
+9	Min Stack	Medium
+10	Next Smaller Element	Medium
+<----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+  ** Recursion & backtracking
+1	Factorial using recursion	Easy
+2	Fibonacci series using recursion	Easy
+3	Sum of digits using recursion	Easy
+4	Reverse a string using recursion	Easy
+5	Check palindrome using recursion	Easy
+6	Generate all subsets of an array	Medium
+7	Generate all permutations of a string	Medium
+8	Combination Sum	Medium
+9	Rat in a Maze	Medium
+10	N-Queens Problem	Hard
+<------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+   ** binary tree & binary search tree
+1	Create a Binary Tree	Easy
+2	Insert a node into a BST	Easy
+3	Search an element in BST	Easy
+4	Inorder Traversal	Easy
+5	Preorder Traversal	Easy
+6	Postorder Traversal	Easy
+7	Level Order Traversal	Medium
+8	Find height of Binary Tree	Easy
+9	Count leaf nodes	Easy
+10	Find maximum and minimum in BST	Easy
+11	Check whether two trees are identical	Easy
+12	Check whether a tree is balanced	Medium
+13	Find Lowest Common Ancestor	Medium
+14	Diameter of Binary Tree	Medium
+15	Validate Binary Search Tree	Medium
+16	Zigzag Level Order Traversal	Medium
+<---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+  ** Two Pointer and & slinding window
+1	Two Sum in a sorted array	Easy
+2	Remove duplicates from sorted array	Easy
+3	Move zeros to the end	Easy
+4	Reverse an array using two pointers	Easy
+5	Container With Most Water	Medium
+6	Three Sum	Medium
+7	Maximum sum subarray of size K	Medium
+8	Longest substring without repeating characters	Medium
+9	Minimum size subarray sum	Medium
+10	Longest repeating character replacement	Medium
+<------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+
+  ** Dynamic Programing
+1	Fibonacci using DP	Easy
+2	Climbing Stairs	Easy
+3	Minimum Cost Climbing Stairs	Easy
+4	House Robber	Medium
+5	Coin Change	Medium
+6	0/1 Knapsack	Medium
+7	Longest Common Subsequence	Medium
+8	Longest Increasing Subsequence	Medium
+9	Maximum sum of non-adjacent elements	Medium
+10	Subset Sum Problem	Medium
+11	Edit Distance	Hard
+12	Matrix Chain Multiplication	Hard
+13	Unique Paths	Medium
+14	Minimum Path Sum	Medium
+15	Longest Palindromic Subsequence	Medium
+<--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+
+  ** Graph BFS & DFS
+1	Represent a graph using an adjacency list	Easy
+2	Implement BFS traversal	Easy
+3	Implement DFS traversal	Easy
+4	Count connected components	Medium
+5	Detect cycle in an undirected graph	Medium
+6	Detect cycle in a directed graph	Medium
+7	Find shortest path in an unweighted graph	Medium
+8	Number of Islands	Medium
+9	Rotten Oranges	Medium
+10	Topological Sorting	Medium
+11	Dijkstra's Shortest Path	Medium
+12	Minimum Spanning Tree	Hard
+<----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+
+  ** Greedy Algorithems
+1	Assign Cookies	Easy
+2	Activity Selection Problem	Medium
+3	Minimum number of coins	Medium
+4	Fractional Knapsack	Medium
+5	Job Sequencing Problem	Medium
+6	Minimum number of platforms	Medium
+7	Jump Game	Medium
+8	Gas Station	Medium
+9	Merge Intervals	Medium
+10	Non-overlapping Intervals	Medium
